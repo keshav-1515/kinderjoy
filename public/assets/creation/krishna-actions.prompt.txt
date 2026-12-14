@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset type: transparent articulated action sprite sheet for a 2.5D Windows desktop pet
+Input image: krishna.png as the exact identity and style reference
+Top row: four-frame flute loop with changing arms, hands, fingers, head, sash, garland, curls, and peacock feather
+Bottom row: four-frame dance loop with changing legs, arms, torso, head, sash, dhoti, garland, curls, and feather
+Constraints: exact 4-by-2 grid; equal scale and body-center registration; full body; respectful; genuinely transparent; no glow, aura, matte residue, scenery, shadow, text, grid lines, extra limbs, cropping, or watermark
+Cleanup edit: isolate only the eight figures; every non-character pixel alpha zero; decontaminate edges while preserving curls, feathers, fingers, jewelry, garland, flute, and garment detail.

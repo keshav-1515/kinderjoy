@@ -1,0 +1,25 @@
+{
+  "name": "a-little-surprise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/cinzel-decorative": "5.3.1",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/nunito": "5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.2"
+  }
+}

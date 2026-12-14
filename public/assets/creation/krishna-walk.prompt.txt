@@ -1,0 +1,7 @@
+Use case: stylized-concept
+Asset type: transparent 2D sprite sheet for a 2.5D Windows desktop pet
+Input images: krishna.png as exact identity, clothing, palette, rendering style, and proportion reference
+Primary request: eight-frame natural walk cycle in a 4-column by 2-row grid
+Sequence: right-leg contact, body down, passing, body up, left-leg contact, body down, passing, body up; arms swing opposite the legs; peacock feather, curls, garland, sash, and dhoti follow through
+Constraints: full body in every equal cell; shared baseline; transparent background; no labels, grid lines, scenery, painted shadows, extra limbs, cropping, or watermark
+Cleanup edit: remove all multicolor matte residue outside the eight silhouettes while preserving the exact grid, poses, scale, identity, blue complexion, feathers, curls, fingers, jewelry, garland, and garment details; clean alpha edges; change only transparency.

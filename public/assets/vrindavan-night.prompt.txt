@@ -1,0 +1,7 @@
+Use case: illustration-story
+Asset type: reusable portrait environment plate for a mobile interactive story
+Primary request: a clean premium 2D animated-film background of moonlit Vrindavan with open staging space for a live character and speech bubble.
+Scene: kadamba tree framing the left and upper edge, full ivory moon upper right, calm dark-blue river with moon reflection, distant temple and garden silhouettes, lotus flowers, foreground leaves, tiny fireflies.
+Style: polished modern Indian mythological animation background, hand-painted cel-art shapes with restrained gouache texture, simplified readable forms, charming and cinematic, not photorealistic.
+Palette: #071426, #123B70, #006D77, #D4AF37, #FFF4DB, sparse #E9A5B5.
+Constraints: no people, text, UI, logos, watermark, hearts, neon, photorealism, 3D or clutter.

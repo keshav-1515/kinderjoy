@@ -1,0 +1,6 @@
+Use case: identity-preserve
+Asset type: production cartoon character sprite atlas for a responsive website
+Input: the approved master cartoon Teenage Krishna identity and rendering reference
+Primary request: draw the same cartoon Teenage Krishna in seven animation-ready full-body poses in a strict 4-column by 2-row sprite atlas, leaving the eighth cell empty and transparent. Poses: waving hello; playing flute; presenting an egg-shaped chocolate gift; surprised; watching a butterfly; holding an origami butterfly; waving goodbye.
+Identity invariants: same youthful teenage face, expressive brown eyes, wavy hair, single peacock feather, sky-blue skin, slim age-16 proportions, yellow dhoti, teal drape, Vaijayanti garland, minimal gold ornaments, crisp outlines, flat cel colors and one shadow tone.
+Constraints: transparent background; no grid, labels, words, logo or watermark; no baby or chibi proportions; no adult muscular body; no photorealism, painterly realism, 3D or anime.

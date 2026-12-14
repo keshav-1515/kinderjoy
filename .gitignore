@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.impeccable/
+.DS_Store
+*.log
+
+# The desktop companion prototype is separate from the QR-launched website.
+pet/

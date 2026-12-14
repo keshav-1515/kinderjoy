@@ -1,0 +1,8 @@
+Use case: stylized-concept
+Asset type: transparent full-body desktop companion character
+Input images: approved cute-cartoon Radha/Krishna comparison sheet as style reference
+Primary request: Krishna as a single full-body cute-cartoon desktop pet character for a small always-on-top Windows overlay
+Subject: traditional soft blue complexion, warm expression, expressive brown eyes, dark wavy hair, peacock feather crown, tasteful gold jewelry, yellow dhoti, saffron sash, flower garland, small golden flute
+Style/medium: polished 2D/3D hybrid cartoon illustration, rounded chibi-inspired proportions, clean silhouette, soft dimensional shading
+Composition/framing: full body, centered, relaxed playful pose
+Constraints: genuinely transparent background; culturally respectful; family-friendly; crisp edges; no text, watermark, frame, scenery, extra characters, cropped limbs, or pedestal

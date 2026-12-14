@@ -1,0 +1,2435 @@
+:root {
+  color-scheme: dark;
+  --midnight: #071426;
+  --royal: #123b70;
+  --gold: #d4af37;
+  --gold-light: #f4d77c;
+  --peacock: #006d77;
+  --ivory: #fff4db;
+  --ink: #17243d;
+  --pink: #e9a5b5;
+  --forest: #12382c;
+  --moon-silver: #dbe7f6;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--midnight);
+  color: var(--ivory);
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--midnight);
+  background: var(--gold-light);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 120;
+  top: 12px;
+  left: 50%;
+  padding: 10px 16px;
+  color: var(--midnight);
+  background: var(--ivory);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translate(-50%, -180%);
+  transition: transform 200ms var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   Storybook Stage Shell
+   ========================================================= */
+
+.storybook {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: var(--midnight);
+  isolation: isolate;
+}
+
+.storybook.is-leaving .story-viewport {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+/* =========================================================
+   Layered Cinematic Backdrop
+   ========================================================= */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop__motion-layer {
+  position: absolute;
+  inset: 0;
+  transition: transform 260ms ease-out;
+  will-change: transform;
+}
+
+.backdrop__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  transition: opacity 600ms ease, filter 600ms ease;
+}
+
+.backdrop__img.is-golden {
+  object-position: center 52%;
+  filter: saturate(1.06) brightness(1.02);
+}
+
+.backdrop__img.is-twilight {
+  object-position: center 54%;
+}
+
+.backdrop__atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 34% 58%, transparent 18%, rgba(7, 20, 38, 0.24) 70%, rgba(7, 20, 38, 0.56) 100%),
+    linear-gradient(180deg, rgba(7, 20, 38, 0.42) 0%, transparent 22%, transparent 66%, rgba(7, 20, 38, 0.72) 100%);
+}
+
+.backdrop--scene-0 .backdrop__atmosphere {
+  background:
+    radial-gradient(circle at 28% 55%, transparent 16%, rgba(7, 20, 38, 0.34) 68%, rgba(7, 20, 38, 0.68) 100%),
+    linear-gradient(90deg, rgba(7, 20, 38, 0.16) 0%, rgba(7, 20, 38, 0.46) 56%, rgba(7, 20, 38, 0.72) 100%);
+}
+
+.backdrop--scene-2 .backdrop__atmosphere {
+  background:
+    linear-gradient(180deg, rgba(7, 20, 38, 0.28) 0%, transparent 24%, transparent 78%, rgba(7, 20, 38, 0.48) 100%);
+}
+
+.backdrop--scene-3 .backdrop__atmosphere {
+  background:
+    radial-gradient(circle at 38% 48%, rgba(255, 224, 145, 0.12) 0%, transparent 45%, rgba(7, 20, 38, 0.48) 100%),
+    linear-gradient(180deg, rgba(7, 20, 38, 0.3) 0%, transparent 25%, transparent 68%, rgba(7, 20, 38, 0.66) 100%);
+}
+
+.golden-radiance {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 62% 28%, rgba(244, 215, 124, 0.2), transparent 52%);
+}
+
+/* =========================================================
+   Particle Canvas & Jharokha Gold Filigree Frame
+   ========================================================= */
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.jharokha-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.jharokha-corner {
+  position: absolute;
+  width: clamp(54px, 7vw, 88px);
+  height: clamp(54px, 7vw, 88px);
+  color: rgba(212, 175, 55, 0.5);
+}
+
+.jharokha-corner--tl { top: max(10px, env(safe-area-inset-top)); left: 10px; }
+.jharokha-corner--tr { top: max(10px, env(safe-area-inset-top)); right: 10px; transform: scaleX(-1); }
+.jharokha-corner--bl { bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; transform: scaleY(-1); }
+.jharokha-corner--br { bottom: max(10px, env(safe-area-inset-bottom)); right: 10px; transform: scale(-1, -1); }
+
+/* =========================================================
+   Ambient Night & River Effects
+   ========================================================= */
+
+.drifting-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  color: rgba(173, 202, 238, 0.12);
+}
+
+.cloud--one {
+  top: 12%;
+  left: -12%;
+  width: clamp(190px, 26vw, 340px);
+}
+
+.cloud--two {
+  top: 22%;
+  right: -10%;
+  width: clamp(160px, 22vw, 290px);
+}
+
+.river-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.river-shimmer {
+  position: absolute;
+  right: 22%;
+  bottom: 31%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.river-shimmer span {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 219, 0.55), transparent);
+}
+
+.river-shimmer span:nth-child(1) { width: 92px; }
+.river-shimmer span:nth-child(2) { width: 64px; opacity: 0.7; }
+.river-shimmer span:nth-child(3) { width: 42px; opacity: 0.45; }
+
+.floating-lotus {
+  position: absolute;
+  left: 41%;
+  bottom: 33%;
+  width: clamp(44px, 4.5vw, 62px);
+  filter: drop-shadow(0 4px 8px rgba(7, 20, 38, 0.4));
+}
+
+.opening-feather-wrap {
+  position: absolute;
+  top: -10%;
+  left: 44%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.opening-feather {
+  width: clamp(54px, 6.5vw, 82px);
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+/* =========================================================
+   Utility Header Bar
+   ========================================================= */
+
+.utility-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  display: flex;
+  width: 100%;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) clamp(18px, 3.2vw, 44px) 10px;
+  background: linear-gradient(180deg, rgba(7, 20, 38, 0.78) 0%, rgba(7, 20, 38, 0.28) 72%, transparent 100%);
+}
+
+.brand-mark {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px 6px 2px;
+  color: var(--ivory);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.butterfly-mark {
+  width: 30px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.butterfly-mark .butterfly-wings {
+  fill: #2bb3bd;
+  stroke: var(--gold-light);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.butterfly-mark .butterfly-body {
+  fill: #152b4d;
+  stroke: var(--gold-light);
+  stroke-width: 1;
+}
+
+.butterfly-mark .butterfly-antenna {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.brand-mark__text {
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.utility-bar__right {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+}
+
+.lotus-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lotus-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: rgba(255, 244, 219, 0.24);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  transition: transform 320ms var(--ease-out), background 320ms ease, box-shadow 320ms ease;
+}
+
+.lotus-dot.is-past {
+  background: rgba(212, 175, 55, 0.65);
+  border-color: var(--gold-light);
+}
+
+.lotus-dot.is-current {
+  width: 10px;
+  height: 10px;
+  background: var(--gold-light);
+  border-color: var(--ivory);
+  box-shadow: 0 0 10px rgba(244, 215, 124, 0.72);
+}
+
+.audio-control {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  color: var(--ivory);
+  background: rgba(7, 20, 38, 0.56);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.audio-control:hover {
+  background: rgba(0, 109, 119, 0.45);
+  border-color: var(--gold-light);
+}
+
+.audio-control.is-playing {
+  background: rgba(0, 109, 119, 0.62);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+}
+
+.flute-icon {
+  width: 28px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.audio-control__label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   Story Viewport & Desktop Scene Grid
+   ========================================================= */
+
+.story-viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding-top: 62px;
+  transition: opacity 280ms ease, transform 280ms var(--ease-out);
+  outline: none;
+}
+
+.scene-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: minmax(280px, 0.96fr) minmax(360px, 1.04fr);
+  align-items: center;
+  padding: 0 clamp(24px, 5vw, 72px) clamp(44px, 6vh, 66px);
+}
+
+.scene-stage__visual {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.scene-stage__content {
+  position: relative;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-left: clamp(8px, 2vw, 28px);
+}
+
+/* Scene 2: World of Krishna — full-bleed center stage, no dialogue */
+.scene-stage--world {
+  grid-template-columns: 1fr;
+}
+
+.scene-stage--world .scene-stage__visual {
+  justify-content: center;
+}
+
+.world-continue {
+  position: absolute;
+  right: clamp(24px, 5vw, 68px);
+  bottom: clamp(54px, 8vh, 84px);
+  z-index: 16;
+}
+
+/* =========================================================
+   Teenage Krishna Avatar
+   ========================================================= */
+
+.krishna-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: clamp(250px, 31vw, 415px);
+  aspect-ratio: 400 / 520;
+  margin-bottom: clamp(8px, 2vh, 22px);
+}
+
+.krishna-stage--world {
+  width: clamp(280px, 34vw, 440px);
+}
+
+.krishna-aura {
+  position: absolute;
+  inset: 10% 14% 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 215, 124, 0.2) 0%, rgba(0, 109, 119, 0.08) 52%, transparent 74%);
+  pointer-events: none;
+}
+
+.krishna-ground-shadow {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  width: 56%;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(4, 11, 22, 0.56) 0%, transparent 72%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.krishna-sprite {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(3, 10, 20, 0.42));
+  user-select: none;
+}
+
+.flute-notes {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  z-index: 4;
+  width: 90px;
+  height: 110px;
+  color: var(--gold-light);
+  pointer-events: none;
+}
+
+.flute-notes .note {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+}
+
+.flute-notes .note--1 { left: 10%; bottom: 10%; }
+.flute-notes .note--2 { left: 46%; bottom: 24%; width: 17px; }
+.flute-notes .note--3 { right: 6%; bottom: 6%; width: 18px; }
+
+.hand-halo {
+  position: absolute;
+  z-index: 4;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 168, 0.42) 0%, rgba(244, 215, 124, 0.14) 55%, transparent 74%);
+  pointer-events: none;
+}
+
+.hand-halo--gift {
+  top: 22%;
+  right: 16%;
+}
+
+.hand-halo--origami {
+  top: 23%;
+  right: 17%;
+}
+
+.hand-sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ivory);
+  box-shadow: 0 0 12px var(--gold-light);
+}
+
+.hand-sparkle--1 { top: 14%; left: 22%; }
+.hand-sparkle--2 { top: 20%; right: 12%; width: 6px; height: 6px; }
+.hand-sparkle--3 { bottom: 16%; right: 24%; width: 7px; height: 7px; }
+
+/* Surprised beat sparkle */
+.surprise-spark {
+  position: absolute;
+  top: 16%;
+  right: 22%;
+  z-index: 8;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.surprise-spark span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 14px var(--gold-light);
+}
+
+/* =========================================================
+   Opening Title Composition (Scene 0)
+   ========================================================= */
+
+.opening-panel {
+  align-items: center;
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 28px;
+  background: radial-gradient(circle at center, rgba(7, 20, 38, 0.56) 0%, rgba(7, 20, 38, 0.18) 72%, transparent 100%);
+}
+
+.opening-panel__for {
+  margin: 0 0 10px;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.opening-panel__title {
+  margin: 0;
+  color: var(--ivory);
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.6rem, 5.4vw, 4.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-shadow: 0 6px 28px rgba(4, 11, 22, 0.72), 0 0 36px rgba(212, 175, 55, 0.25);
+}
+
+.opening-panel__ornament {
+  position: relative;
+  width: min(230px, 68%);
+  height: 26px;
+  margin: 22px 0 24px;
+}
+
+.opening-panel__ornament::before,
+.opening-panel__ornament::after {
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 16px);
+  height: 1px;
+  content: '';
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.opening-panel__ornament::before { left: 0; }
+.opening-panel__ornament::after {
+  right: 0;
+  background: linear-gradient(270deg, transparent, var(--gold));
+}
+
+.opening-panel__ornament span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--gold-light);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.skip-opening-btn {
+  margin-top: 14px;
+  padding: 8px 12px;
+  color: rgba(255, 244, 219, 0.8);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.skip-opening-btn:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+/* =========================================================
+   Warm Ivory Speech Bubble & Word Reveal
+   ========================================================= */
+
+.dialogue-stack {
+  width: min(100%, 520px);
+  gap: 22px;
+}
+
+.speech {
+  position: relative;
+  width: 100%;
+  padding: clamp(22px, 3.2vw, 34px) clamp(24px, 3.6vw, 38px);
+  color: var(--ink);
+  background: linear-gradient(160deg, #fff8e8 0%, var(--ivory) 65%, #f9ebd0 100%);
+  border: 1.5px solid #c99d34;
+  border-radius: 26px 26px 26px 12px;
+  box-shadow:
+    0 24px 48px rgba(4, 11, 22, 0.42),
+    0 4px 0 rgba(138, 97, 20, 0.24);
+  cursor: default;
+}
+
+.speech.is-revealing {
+  cursor: pointer;
+}
+
+.speech__inner-border {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 20px 20px 20px 8px;
+  pointer-events: none;
+}
+
+/* Desktop tail pointing left toward Krishna */
+.speech::before,
+.speech::after {
+  position: absolute;
+  top: 46%;
+  right: 100%;
+  width: 0;
+  height: 0;
+  content: '';
+  border-style: solid;
+}
+
+.speech::before {
+  border-width: 16px 21px 16px 0;
+  border-color: transparent #c99d34 transparent transparent;
+}
+
+.speech::after {
+  margin-top: 2px;
+  border-width: 14px 19px 14px 0;
+  border-color: transparent var(--ivory) transparent transparent;
+}
+
+.speech__title {
+  margin: 0 0 10px;
+  color: var(--royal);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.speech__body {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.08rem, 1.75vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.speech__body p {
+  margin: 0;
+}
+
+.speech__body p + p {
+  margin-top: 10px;
+}
+
+.speech__emphasis {
+  color: #7c4f04;
+  font-weight: 700;
+}
+
+.speech__word {
+  opacity: 0.14;
+  transition: opacity 240ms ease;
+}
+
+.speech__word.is-visible {
+  opacity: 1;
+}
+
+.speech__instant {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 8px 2px;
+  color: #31405b;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed rgba(23, 36, 61, 0.35);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.speech__instant:hover {
+  color: var(--royal);
+}
+
+/* Handwritten Signature */
+.handwritten-signature {
+  align-self: flex-end;
+  margin: -6px 14px 0 0;
+  color: var(--gold-light);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  letter-spacing: 0.02em;
+  text-shadow: 0 4px 16px rgba(4, 11, 22, 0.65);
+  opacity: 0.88;
+  transition: opacity 500ms ease, transform 500ms var(--ease-out);
+}
+
+.handwritten-signature.is-visible {
+  opacity: 1;
+}
+
+/* =========================================================
+   Buttons & Choice Controls
+   ========================================================= */
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.story-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 24px;
+  color: #122441;
+  background: linear-gradient(180deg, #fae295 0%, var(--gold-light) 55%, #dfb748 100%);
+  border: 1px solid #8f6714;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(2, 9, 20, 0.34), 0 3px 0 #7f5a0d;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 220ms ease;
+}
+
+.story-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 15px 30px rgba(2, 9, 20, 0.42), 0 3px 0 #7f5a0d;
+  transform: translateY(-2px);
+}
+
+.story-btn:active {
+  box-shadow: 0 6px 14px rgba(2, 9, 20, 0.3), 0 1px 0 #7f5a0d;
+  transform: translateY(1px);
+}
+
+.story-btn.is-highlighted {
+  box-shadow: 0 12px 28px rgba(244, 215, 124, 0.28), 0 3px 0 #7f5a0d;
+}
+
+.story-btn span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.story-btn svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 220ms var(--ease-out);
+}
+
+.story-btn:hover svg {
+  transform: translateX(3px);
+}
+
+.story-btn--ivory {
+  color: var(--ink);
+  background: linear-gradient(180deg, #fffaf0 0%, var(--ivory) 100%);
+  border-color: var(--gold);
+  box-shadow: 0 12px 26px rgba(2, 9, 20, 0.34), 0 3px 0 #9f7922;
+}
+
+.choice-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice-btn {
+  min-height: 52px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 220ms var(--ease-out), background 220ms ease, box-shadow 220ms ease;
+}
+
+.choice-btn--gold {
+  color: #10213c;
+  background: linear-gradient(180deg, #fae295 0%, var(--gold-light) 100%);
+  border: 1px solid #966c17;
+  box-shadow: 0 10px 22px rgba(2, 9, 20, 0.28), 0 3px 0 #7f5a0d;
+}
+
+.choice-btn--gold:hover {
+  transform: translateY(-2px);
+}
+
+.choice-btn--ivory {
+  color: var(--ivory);
+  background: rgba(7, 20, 38, 0.64);
+  border: 1.5px solid rgba(212, 175, 55, 0.62);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 22px rgba(2, 9, 20, 0.28);
+}
+
+.choice-btn--ivory:hover {
+  background: rgba(0, 109, 119, 0.45);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Scene-Specific Illustrated Props
+   ========================================================= */
+
+/* Kinder Joy Reveal (Scene 3) */
+.kinder-reveal {
+  position: absolute;
+  right: 8%;
+  bottom: 18%;
+  z-index: 6;
+  width: clamp(72px, 8vw, 96px);
+  pointer-events: none;
+}
+
+.kinder-reveal__glow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 148, 0.5) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.kinder-reveal.is-opened .kinder-reveal__glow {
+  opacity: 1;
+}
+
+.kinder-reveal__egg {
+  width: 100%;
+  filter: drop-shadow(0 10px 18px rgba(4, 11, 22, 0.4));
+}
+
+.kinder-reveal__cap {
+  transform-origin: center bottom;
+  transition: transform 700ms var(--ease-out);
+}
+
+.kinder-reveal.is-opened .kinder-reveal__cap {
+  transform: translateY(-10px) rotate(-6deg);
+}
+
+/* Gift Box + Origami Butterfly (Scene 4B) */
+.gift-surprise {
+  position: absolute;
+  right: 4%;
+  bottom: 8%;
+  z-index: 7;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.gift-box {
+  width: clamp(92px, 11vw, 128px);
+  filter: drop-shadow(0 14px 20px rgba(4, 11, 22, 0.42));
+}
+
+.origami-butterfly {
+  width: clamp(54px, 6.5vw, 76px);
+  filter: drop-shadow(0 6px 12px rgba(4, 11, 22, 0.4));
+}
+
+.origami-butterfly--beside-box {
+  margin-left: -18px;
+  margin-bottom: 6px;
+}
+
+/* Living Butterflies */
+.living-butterfly {
+  position: absolute;
+  z-index: 9;
+  width: clamp(54px, 6.5vw, 82px);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(4, 11, 22, 0.4));
+}
+
+.living-butterfly__svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.butterfly-dust {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 10px var(--gold-light);
+  opacity: 0;
+}
+
+.butterfly-dust--1 { left: -8px; top: 58%; }
+.butterfly-dust--2 { left: -18px; top: 68%; width: 4px; height: 4px; }
+.butterfly-dust--3 { left: -26px; top: 52%; width: 5px; height: 5px; }
+.butterfly-dust--4 { left: -34px; top: 64%; width: 3px; height: 3px; }
+
+.living-butterfly--opening { top: 24%; right: 20%; }
+.living-butterfly--ambient { top: 20%; left: 16%; }
+.living-butterfly--world-a { top: 22%; left: 18%; }
+.living-butterfly--world-b { top: 32%; right: 16%; width: clamp(44px, 5vw, 64px); }
+.living-butterfly--landing { top: 22%; left: 66%; }
+.living-butterfly--farewell { top: 36%; left: 64%; }
+
+/* =========================================================
+   Bottom Auxiliary Controls
+   ========================================================= */
+
+.skip-story-btn {
+  position: fixed;
+  z-index: 26;
+  right: clamp(18px, 3.2vw, 44px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 6px;
+  color: rgba(255, 244, 219, 0.78);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.skip-story-btn:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.privacy-whisper {
+  position: fixed;
+  z-index: 24;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: clamp(18px, 3.2vw, 44px);
+  color: rgba(255, 244, 219, 0.52);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Animations (Opted in for prefers-reduced-motion: no-preference)
+   ========================================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop__img {
+    animation: gentle-ken-burns 26s ease-in-out infinite alternate;
+  }
+
+  .cloud--one {
+    animation: cloud-drift-right 42s linear infinite;
+  }
+
+  .cloud--two {
+    animation: cloud-drift-left 54s linear infinite;
+  }
+
+  .river-shimmer span:nth-child(1) { animation: shimmer-wave 3.4s ease-in-out infinite; }
+  .river-shimmer span:nth-child(2) { animation: shimmer-wave 3.4s ease-in-out 0.6s infinite; }
+  .river-shimmer span:nth-child(3) { animation: shimmer-wave 3.4s ease-in-out 1.2s infinite; }
+
+  .floating-lotus {
+    animation: lotus-bob 4.8s ease-in-out infinite;
+  }
+
+  .opening-feather-wrap {
+    animation: feather-fall 7.5s cubic-bezier(0.32, 0.06, 0.25, 1) forwards;
+  }
+
+  .opening-feather {
+    animation: feather-sway 3.2s ease-in-out infinite alternate;
+  }
+
+  .krishna-sprite {
+    animation:
+      krishna-enter 720ms var(--ease-out) both,
+      krishna-breathe 5s ease-in-out 750ms infinite;
+  }
+
+  .flute-notes .note--1 { animation: note-rise 4.4s ease-out infinite; }
+  .flute-notes .note--2 { animation: note-rise 4.4s ease-out 1.4s infinite; }
+  .flute-notes .note--3 { animation: note-rise 4.4s ease-out 2.8s infinite; }
+
+  .hand-halo {
+    animation: halo-pulse 2.6s ease-in-out infinite alternate;
+  }
+
+  .hand-sparkle--1 { animation: spark-pop 950ms ease-in-out infinite alternate; }
+  .hand-sparkle--2 { animation: spark-pop 950ms ease-in-out 280ms infinite alternate; }
+  .hand-sparkle--3 { animation: spark-pop 950ms ease-in-out 560ms infinite alternate; }
+
+  .origami-wing--left,
+  .origami-wing--right {
+    transform-origin: 55px 48px;
+  }
+
+  .origami-wing--left {
+    animation: origami-flap-left 1.1s ease-in-out infinite alternate;
+  }
+
+  .origami-wing--right {
+    animation: origami-flap-right 1.1s ease-in-out infinite alternate;
+  }
+
+  .living-butterfly__wings {
+    transform-origin: center;
+    animation: wing-flutter 340ms ease-in-out infinite alternate;
+  }
+
+  .living-butterfly--opening { animation: flight-gentle 9.5s ease-in-out infinite; }
+  .living-butterfly--ambient { animation: flight-ambient 11s ease-in-out infinite; }
+  .living-butterfly--world-a { animation: flight-ambient 12s ease-in-out infinite; }
+  .living-butterfly--world-b { animation: flight-gentle 10s ease-in-out 1.5s infinite; }
+  .living-butterfly--landing { animation: flight-to-hand 6.2s var(--ease-out) forwards; }
+  .living-butterfly--farewell { animation: flight-skyward 9.5s cubic-bezier(0.28, 0.04, 0.35, 1) forwards; }
+
+  .butterfly-dust {
+    animation: dust-trail 1.8s ease-out infinite;
+  }
+
+  .butterfly-dust--2 { animation-delay: 0.3s; }
+  .butterfly-dust--3 { animation-delay: 0.6s; }
+  .butterfly-dust--4 { animation-delay: 0.9s; }
+
+  .gift-surprise {
+    animation: gift-arrive 680ms var(--ease-out) both;
+  }
+
+  .surprise-spark span {
+    animation: spark-pop 750ms var(--ease-out) infinite alternate;
+  }
+
+  .surprise-spark span:nth-child(2) { animation-delay: 140ms; }
+  .surprise-spark span:nth-child(3) { animation-delay: 280ms; }
+
+  .speech {
+    animation: speech-rise 620ms var(--ease-out) both;
+  }
+}
+
+@keyframes gentle-ken-burns {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+@keyframes cloud-drift-right {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(120vw); }
+}
+
+@keyframes cloud-drift-left {
+  0% { transform: translateX(10%); }
+  100% { transform: translateX(-115vw); }
+}
+
+@keyframes halo-pulse {
+  from { opacity: 0.55; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes shimmer-wave {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.8); }
+  50% { opacity: 0.85; transform: scaleX(1.16); }
+}
+
+@keyframes lotus-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+@keyframes feather-fall {
+  0% { opacity: 0; transform: translate3d(-40px, 0, 0) rotate(-24deg); }
+  12% { opacity: 0.96; }
+  75% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(120px, 76vh, 0) rotate(28deg); }
+}
+
+@keyframes feather-sway {
+  from { transform: rotate(-10deg) translateX(-12px); }
+  to { transform: rotate(12deg) translateX(14px); }
+}
+
+@keyframes krishna-enter {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes krishna-breathe {
+  0%, 100% { transform: translateY(0) rotate(-0.25deg); }
+  50% { transform: translateY(-6px) rotate(0.35deg); }
+}
+
+@keyframes note-rise {
+  0% { opacity: 0; transform: translate(0, 8px) scale(0.7); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(22px, -58px) scale(1.08); }
+}
+
+@keyframes origami-hover {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes origami-flap-left {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.68); }
+}
+
+@keyframes origami-flap-right {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.68); }
+}
+
+@keyframes wing-flutter {
+  from { transform: scaleX(0.42); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes flight-gentle {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  30% { transform: translate(26px, -16px) rotate(7deg); }
+  65% { transform: translate(-18px, 14px) rotate(-4deg); }
+}
+
+@keyframes flight-ambient {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(42px, -22px) rotate(8deg); }
+  50% { transform: translate(78px, 12px) rotate(-3deg); }
+  75% { transform: translate(28px, 34px) rotate(10deg); }
+}
+
+@keyframes flight-to-hand {
+  0% { opacity: 0; transform: translate(160px, -90px) rotate(-18deg) scale(0.85); }
+  18% { opacity: 1; transform: translate(90px, 24px) rotate(12deg) scale(1); }
+  48% { transform: translate(-36px, 52px) rotate(-14deg) scale(1.04); }
+  76% { transform: translate(-64px, 18px) rotate(8deg) scale(0.95); }
+  100% { opacity: 1; transform: translate(-52px, 22px) rotate(-6deg) scale(0.88); }
+}
+
+@keyframes flight-skyward {
+  0% { opacity: 1; transform: translate(0, 0) rotate(-8deg) scale(1); }
+  30% { opacity: 1; transform: translate(38px, -55px) rotate(12deg) scale(0.96); }
+  65% { opacity: 0.85; transform: translate(-18px, -140px) rotate(-10deg) scale(0.8); }
+  100% { opacity: 0; transform: translate(65px, -290px) rotate(14deg) scale(0.45); }
+}
+
+@keyframes dust-trail {
+  0% { opacity: 0.9; transform: scale(1) translate(0, 0); }
+  100% { opacity: 0; transform: scale(0.2) translate(-16px, 12px); }
+}
+
+@keyframes gift-arrive {
+  from { opacity: 0; transform: translateY(24px) scale(0.86); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes spark-pop {
+  from { opacity: 0.45; transform: scale(0.75) translateY(0); }
+  to { opacity: 1; transform: scale(1.25) translateY(-8px); }
+}
+
+@keyframes speech-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   Mobile Portrait Layout (<= 840px) — Tested 360px to 430px
+   ========================================================= */
+
+@media (max-width: 840px) {
+  .storybook {
+    min-height: 580px;
+  }
+
+  .jharokha-corner {
+    width: 44px;
+    height: 44px;
+    opacity: 0.72;
+  }
+
+  .utility-bar {
+    min-height: 54px;
+    padding: max(10px, env(safe-area-inset-top)) 14px 8px;
+  }
+
+  .brand-mark__text {
+    font-size: 1rem;
+  }
+
+  .lotus-progress {
+    gap: 5px;
+  }
+
+  .lotus-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .lotus-dot.is-current {
+    width: 8px;
+    height: 8px;
+  }
+
+  .audio-control {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 7px 10px;
+  }
+
+  .audio-control__label {
+    display: none;
+  }
+
+  .story-viewport {
+    padding-top: 54px;
+  }
+
+  .backdrop__img {
+    object-position: 44% 72%;
+  }
+
+  .backdrop__img.is-night {
+    object-position: center center;
+  }
+
+  .river-shimmer,
+  .floating-lotus {
+    display: none;
+  }
+
+  .backdrop__atmosphere {
+    background:
+      linear-gradient(180deg, rgba(7, 20, 38, 0.35) 0%, transparent 24%, transparent 48%, rgba(7, 20, 38, 0.82) 100%);
+  }
+
+  /* Stack visual stage on top and speech bubble + buttons at bottom */
+  .scene-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    padding: 0 16px max(58px, calc(46px + env(safe-area-inset-bottom)));
+    gap: 8px;
+  }
+
+  .scene-stage__visual {
+    height: 100%;
+    min-height: 210px;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .scene-stage__content {
+    width: 100%;
+    align-items: center;
+    padding-left: 0;
+  }
+
+  /* Opening mobile layout: title top-right/center, Krishna gracefully below */
+  .scene-stage--opening {
+    grid-template-rows: auto 1fr;
+    padding-top: 8px;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+
+  .scene-stage--opening .scene-stage__content {
+    order: 1;
+  }
+
+  .scene-stage--opening .scene-stage__visual {
+    order: 2;
+    min-height: 0;
+  }
+
+  .opening-panel {
+    width: 100%;
+    padding: 12px 16px 14px;
+  }
+
+  .opening-panel__for {
+    margin-bottom: 4px;
+    font-size: 0.78rem;
+  }
+
+  .opening-panel__title {
+    font-size: clamp(2.15rem, 10vw, 3.1rem);
+  }
+
+  .opening-panel__ornament {
+    height: 16px;
+    margin: 10px 0 12px;
+  }
+
+  .krishna-stage {
+    width: min(64vw, 260px);
+    margin-bottom: 0;
+  }
+
+  .krishna-stage--opening {
+    width: min(58vw, 240px);
+  }
+
+  .krishna-stage--world {
+    width: min(76vw, 320px);
+    margin-bottom: 24px;
+  }
+
+  /* When GiftBoxSurprise appears in Scene 4B on mobile, shift Krishna slightly left so both fit cleanly */
+  .scene-stage--butterfly.has-choice-no .krishna-stage {
+    transform: translateX(-16%);
+  }
+
+  .gift-surprise {
+    right: 4%;
+    bottom: 4%;
+  }
+
+  .gift-box {
+    width: 82px;
+  }
+
+  .origami-butterfly--beside-box {
+    width: 48px;
+    margin-left: -14px;
+  }
+
+  .kinder-reveal {
+    right: 6%;
+    bottom: 12%;
+    width: 64px;
+  }
+
+  .world-continue {
+    right: 16px;
+    bottom: max(62px, calc(48px + env(safe-area-inset-bottom)));
+  }
+
+  /* Speech Bubble mobile pointer points UP toward Krishna */
+  .dialogue-stack {
+    width: min(100%, 460px);
+    gap: 12px;
+  }
+
+  .speech {
+    padding: 16px 18px;
+    border-radius: 20px 20px 20px 12px;
+  }
+
+  .speech::before,
+  .speech::after {
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: 28%;
+  }
+
+  .speech::before {
+    border-width: 0 14px 15px;
+    border-color: transparent transparent #c99d34;
+  }
+
+  .speech::after {
+    margin-top: 0;
+    margin-left: 2px;
+    border-width: 0 12px 13px;
+    border-color: transparent transparent #fff8e8;
+  }
+
+  .speech__title {
+    margin-bottom: 5px;
+    font-size: clamp(1.48rem, 6.2vw, 1.95rem);
+  }
+
+  .speech__body {
+    font-size: clamp(0.95rem, 3.9vw, 1.12rem);
+    line-height: 1.4;
+  }
+
+  .speech__body p + p {
+    margin-top: 6px;
+  }
+
+  .handwritten-signature {
+    margin: -4px 8px 0 0;
+    font-size: 1.9rem;
+  }
+
+  .action-row {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .story-btn {
+    min-height: 48px;
+    padding: 11px 20px;
+  }
+
+  .story-btn span {
+    font-size: 0.78rem;
+  }
+
+  .choice-row {
+    gap: 8px;
+  }
+
+  .choice-btn {
+    min-height: 48px;
+    padding: 10px 10px;
+    font-size: 0.8rem;
+  }
+
+  .living-butterfly--landing {
+    left: 56%;
+    top: 14%;
+  }
+
+  .living-butterfly--farewell {
+    left: 60%;
+    top: 20%;
+  }
+
+  .privacy-whisper {
+    display: none;
+  }
+
+  .skip-story-btn {
+    right: 16px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 0.72rem;
+  }
+}
+
+/* Extra-compact phones (e.g., 360x640, 375x667 iPhone SE) */
+@media (max-width: 390px), (max-height: 700px) and (max-width: 840px) {
+  .krishna-stage {
+    width: min(54vw, 215px);
+  }
+
+  .krishna-stage--opening {
+    width: min(50vw, 196px);
+  }
+
+  .krishna-stage--world {
+    width: min(64vw, 250px);
+  }
+
+  .opening-panel__title {
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
+  }
+
+  .speech {
+    padding: 14px 15px;
+  }
+
+  .speech__title {
+    font-size: 1.4rem;
+  }
+
+  .speech__body {
+    font-size: 0.92rem;
+    line-height: 1.34;
+  }
+
+  .gift-box {
+    width: 70px;
+  }
+
+  .origami-butterfly--beside-box {
+    width: 42px;
+  }
+
+  .kinder-reveal {
+    width: 54px;
+  }
+}
+
+/* =========================================================
+   Creation-project Krishna sprite system
+   ========================================================= */
+
+.creation-character {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 17px 24px rgba(3, 10, 20, 0.44));
+  user-select: none;
+}
+
+.creation-character--portrait {
+  object-fit: contain;
+}
+
+.creation-character--sheet {
+  background-image: url('/assets/creation/krishna-actions.png');
+  background-repeat: no-repeat;
+  background-size: 400% 200%;
+}
+
+.creation-character--walk {
+  background-image: url('/assets/creation/krishna-walk.png');
+  background-position: 0% 0%;
+}
+
+.creation-character--flute { background-position: 66.666% 0%; }
+.creation-character--reveal { background-position: 66.666% 0%; }
+.creation-character--wave { background-position: 33.333% 100%; }
+.creation-character--gift { background-position: 66.666% 100%; }
+.creation-character--surprised { background-position: 0% 100%; }
+.creation-character--confused { background-position: 33.333% 100%; }
+.creation-character--butterfly { background-position: 66.666% 100%; }
+.creation-character--origami { background-position: 33.333% 100%; }
+.creation-character--goodbye { background-position: 100% 100%; }
+
+.krishna-stage--confused .creation-character {
+  transform: rotate(-3deg);
+  transform-origin: 52% 76%;
+}
+
+.krishna-stage--cinematic {
+  width: clamp(260px, 34vw, 430px);
+  margin: 0;
+}
+
+.held-origami {
+  position: absolute;
+  z-index: 6;
+  top: 28%;
+  left: 58%;
+  width: clamp(54px, 6vw, 78px);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(3, 10, 20, 0.44));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .creation-character {
+    animation: creation-enter 700ms var(--ease-out) both, creation-breathe 5s ease-in-out 750ms infinite;
+  }
+
+  .creation-character--walk.is-walking {
+    animation: creation-walk-frames 880ms steps(1, end) infinite, creation-enter 700ms var(--ease-out) both;
+  }
+
+  .creation-character--flute.is-animated-pose {
+    animation: creation-flute-frames 4.2s steps(1, end) infinite, creation-enter 700ms var(--ease-out) both;
+  }
+
+  .creation-character--wave.is-animated-pose,
+  .creation-character--goodbye.is-animated-pose {
+    animation: creation-wave-frames 3.8s steps(1, end) infinite, creation-enter 700ms var(--ease-out) both;
+  }
+
+  .krishna-stage--confused .creation-character {
+    animation: confused-tilt 2.4s ease-in-out infinite alternate, creation-enter 700ms var(--ease-out) both;
+  }
+}
+
+@keyframes creation-enter {
+  from { opacity: 0; filter: blur(7px) drop-shadow(0 17px 24px rgba(3, 10, 20, 0.44)); transform: translateY(22px) scale(0.97); }
+  to { opacity: 1; filter: blur(0) drop-shadow(0 17px 24px rgba(3, 10, 20, 0.44)); transform: translateY(0) scale(1); }
+}
+
+@keyframes creation-breathe {
+  0%, 100% { transform: translateY(0) rotate(-0.2deg); }
+  50% { transform: translateY(-6px) rotate(0.25deg); }
+}
+
+@keyframes confused-tilt {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes creation-walk-frames {
+  0%, 11% { background-position: 0% 0%; }
+  12%, 24% { background-position: 33.333% 0%; }
+  25%, 36% { background-position: 66.666% 0%; }
+  37%, 49% { background-position: 100% 0%; }
+  50%, 61% { background-position: 0% 100%; }
+  62%, 74% { background-position: 33.333% 100%; }
+  75%, 86% { background-position: 66.666% 100%; }
+  87%, 100% { background-position: 100% 100%; }
+}
+
+@keyframes creation-flute-frames {
+  0%, 24% { background-position: 0% 0%; }
+  25%, 49% { background-position: 33.333% 0%; }
+  50%, 74% { background-position: 66.666% 0%; }
+  75%, 100% { background-position: 100% 0%; }
+}
+
+@keyframes creation-wave-frames {
+  0%, 24% { background-position: 0% 100%; }
+  25%, 49% { background-position: 33.333% 100%; }
+  50%, 74% { background-position: 66.666% 100%; }
+  75%, 100% { background-position: 100% 100%; }
+}
+
+/* =========================================================
+   Name verification & local response forms
+   ========================================================= */
+
+.scene-stage--name .scene-stage__visual {
+  align-items: flex-end;
+}
+
+.scene-stage--name .krishna-stage {
+  width: clamp(270px, 32vw, 420px);
+}
+
+.name-gate {
+  max-width: 540px;
+}
+
+.name-form,
+.word-form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.name-form label,
+.word-form label {
+  color: var(--ivory);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ornate-input {
+  position: relative;
+  width: 100%;
+  padding: 5px;
+  background: rgba(7, 20, 38, 0.84);
+  border: 1px solid rgba(212, 175, 55, 0.72);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(3, 10, 20, 0.3);
+}
+
+.ornate-input::before,
+.ornate-input::after {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  content: '';
+  background: var(--gold-light);
+  border-radius: 2px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ornate-input::before { left: -4px; }
+.ornate-input::after { right: -4px; }
+
+.ornate-input input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 15px;
+  color: var(--ink);
+  caret-color: var(--royal);
+  background: var(--ivory);
+  border: 0;
+  border-radius: 9px;
+  outline: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.08rem;
+  box-shadow: inset 0 0 0 1px rgba(125, 84, 9, 0.18);
+}
+
+.ornate-input input::placeholder {
+  color: #76684f;
+  opacity: 1;
+}
+
+.ornate-input:focus-within {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(233, 165, 181, 0.25), 0 14px 30px rgba(3, 10, 20, 0.3);
+}
+
+.form-message {
+  margin: -2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.form-message--error {
+  color: #ffe2a8;
+}
+
+.name-gate__note {
+  margin: -8px 0 0;
+  color: rgba(255, 244, 219, 0.7);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.has-name-error .speech {
+  box-shadow: 0 24px 48px rgba(4, 11, 22, 0.42), 0 4px 0 rgba(178, 88, 45, 0.28);
+}
+
+/* =========================================================
+   22-second cinematic short
+   ========================================================= */
+
+.cinematic {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cinematic__camera {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: cinematic-camera 22s linear both;
+}
+
+.cinematic__forest {
+  position: absolute;
+  inset: -5%;
+  background-image: url('/assets/backgrounds/vrindavan-twilight-garden.webp');
+  background-position: center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.cinematic__forest--far {
+  opacity: 0.42;
+  filter: blur(3px) saturate(0.8) brightness(0.74);
+  animation: forest-far-pan 22s linear both;
+}
+
+.cinematic__forest--near {
+  opacity: 0.28;
+  filter: saturate(1.2) contrast(1.05);
+  transform: scale(1.12);
+  animation: forest-near-pan 22s linear both;
+}
+
+.cinematic__sunbeams {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 18%, rgba(255, 231, 157, 0.2) 34%, transparent 47%);
+  opacity: 0.8;
+  animation: sunbeam-drift 8s ease-in-out infinite alternate;
+}
+
+.cinematic__character {
+  position: absolute;
+  z-index: 5;
+  right: 18%;
+  bottom: 2%;
+}
+
+.cinematic--phase-0 .cinematic__character {
+  animation: character-walk-across 5.2s linear both;
+}
+
+.cinematic--phase-1 .cinematic__character {
+  animation: character-reveal 1.3s var(--ease-out) both;
+}
+
+.cinematic--phase-2 .cinematic__character,
+.cinematic--phase-3 .cinematic__character {
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.cinematic__lotus-field {
+  position: absolute;
+  z-index: 4;
+  right: 8%;
+  bottom: 14%;
+  display: flex;
+  gap: 22px;
+  align-items: flex-end;
+}
+
+.cinematic__lotus-field span {
+  display: block;
+  width: 36px;
+  height: 22px;
+  background: var(--pink);
+  border: 2px solid rgba(255, 244, 219, 0.75);
+  border-radius: 50% 6px 50% 6px;
+  opacity: 0;
+  transform: scale(0.2) rotate(45deg);
+}
+
+.cinematic--phase-2 .cinematic__lotus-field span,
+.cinematic--phase-3 .cinematic__lotus-field span {
+  animation: lotus-open 1.8s var(--ease-out) forwards;
+}
+
+.cinematic__lotus-field span:nth-child(2) { width: 28px; height: 18px; animation-delay: 350ms !important; }
+.cinematic__lotus-field span:nth-child(3) { width: 42px; height: 25px; animation-delay: 700ms !important; }
+
+.cinematic__music-dust {
+  position: absolute;
+  z-index: 7;
+  top: 28%;
+  left: 58%;
+}
+
+.cinematic__music-dust i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  box-shadow: 0 0 14px var(--gold-light);
+  animation: music-dust-rise 3s ease-out infinite;
+}
+
+.cinematic__music-dust i:nth-child(2) { left: 28px; animation-delay: 600ms; }
+.cinematic__music-dust i:nth-child(3) { left: -18px; animation-delay: 1.2s; }
+.cinematic__music-dust i:nth-child(4) { left: 48px; animation-delay: 1.8s; }
+
+.cinematic__caption {
+  position: absolute;
+  z-index: 13;
+  bottom: max(66px, calc(52px + env(safe-area-inset-bottom)));
+  left: clamp(20px, 4vw, 56px);
+  width: min(330px, 58vw);
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 700;
+  text-shadow: 0 4px 16px rgba(3, 10, 20, 0.7);
+}
+
+.cinematic__progress {
+  width: 100%;
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: rgba(255, 244, 219, 0.2);
+  border-radius: 3px;
+}
+
+.cinematic__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold-light);
+  box-shadow: 0 0 12px var(--gold-light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: cinematic-progress 22s linear forwards;
+}
+
+.cinematic.is-complete .cinematic__progress i {
+  transform: scaleX(1);
+}
+
+.cinematic__controls {
+  position: absolute;
+  z-index: 15;
+  right: clamp(18px, 4vw, 56px);
+  bottom: max(54px, calc(42px + env(safe-area-inset-bottom)));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.text-action {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 5px;
+  color: rgba(255, 244, 219, 0.9);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.64);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.text-action:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+@keyframes cinematic-camera {
+  0% { transform: scale(1.12) translateX(-2%); }
+  25% { transform: scale(1.07) translateX(1%); }
+  52% { transform: scale(1.03) translateX(0); }
+  78% { transform: scale(1.06) translateX(-1%); }
+  100% { transform: scale(1.1) translateX(1%); }
+}
+
+@keyframes cinematic-progress {
+  to { transform: scaleX(1); }
+}
+
+@keyframes forest-far-pan {
+  from { transform: translateX(-3%) scale(1.05); }
+  to { transform: translateX(3%) scale(1.1); }
+}
+
+@keyframes forest-near-pan {
+  from { transform: translateX(4%) scale(1.16); }
+  to { transform: translateX(-5%) scale(1.2); }
+}
+
+@keyframes sunbeam-drift {
+  from { opacity: 0.36; transform: translateX(-3%); }
+  to { opacity: 0.88; transform: translateX(4%); }
+}
+
+@keyframes character-walk-across {
+  from { right: -18%; opacity: 0; }
+  14% { opacity: 1; }
+  to { right: 18%; opacity: 1; }
+}
+
+@keyframes character-reveal {
+  from { opacity: 0; filter: blur(10px); transform: translateY(30px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes lotus-open {
+  to { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+@keyframes music-dust-rise {
+  0% { opacity: 0; transform: translateY(20px) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(24px, -80px) scale(1.1); }
+}
+
+/* =========================================================
+   Interactive Vrindavan garden
+   ========================================================= */
+
+.garden-content {
+  gap: 18px;
+}
+
+.garden-objects {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.garden-object {
+  position: relative;
+  display: flex;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 5px;
+  color: var(--ivory);
+  background: rgba(7, 20, 38, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(3, 10, 20, 0.28);
+  cursor: pointer;
+  transition: transform 220ms var(--ease-out), background 220ms ease, border-color 220ms ease;
+}
+
+.garden-object:hover,
+.garden-object.is-active {
+  background: rgba(0, 109, 119, 0.78);
+  border-color: var(--gold-light);
+  transform: translateY(-4px);
+}
+
+.garden-object > svg,
+.garden-object .living-butterfly {
+  position: static;
+  width: 44px;
+  height: 48px;
+  animation: none;
+  filter: none;
+}
+
+.garden-object > svg {
+  fill: rgba(233, 165, 181, 0.85);
+  stroke: var(--gold-light);
+  stroke-width: 2;
+}
+
+.garden-object--feather > svg {
+  height: 52px;
+}
+
+.garden-object span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.garden-lotus-bloom {
+  position: absolute;
+  z-index: 4;
+  right: 2%;
+  bottom: 8%;
+  width: 90px;
+  opacity: 0.45;
+  transition: opacity 500ms ease, transform 650ms var(--ease-out);
+}
+
+.garden-lotus-bloom svg {
+  width: 100%;
+  fill: var(--pink);
+  stroke: var(--gold-light);
+  stroke-width: 2;
+}
+
+.has-garden-lotus .garden-lotus-bloom {
+  opacity: 1;
+  transform: scale(1.35) translateY(-8px);
+}
+
+.has-garden-feather .garden-object--feather svg {
+  animation: feather-spin 1.2s var(--ease-out);
+}
+
+@keyframes feather-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   Rating & one-word response scenes
+   ========================================================= */
+
+.rating-visual,
+.word-visual {
+  isolation: isolate;
+}
+
+.rating-butterfly,
+.word-butterfly {
+  position: absolute;
+  z-index: 6;
+  top: 22%;
+  right: 3%;
+  width: clamp(100px, 12vw, 154px);
+  filter: drop-shadow(0 12px 18px rgba(3, 10, 20, 0.42));
+}
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-rating button {
+  width: clamp(44px, 5vw, 54px);
+  aspect-ratio: 1;
+  padding: 6px;
+  color: rgba(255, 244, 219, 0.32);
+  background: rgba(7, 20, 38, 0.7);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: color 220ms ease, transform 240ms var(--ease-out), background 220ms ease;
+}
+
+.star-rating button:hover,
+.star-rating button.is-selected {
+  color: var(--gold-light);
+  background: rgba(0, 109, 119, 0.58);
+  transform: translateY(-4px) rotate(-3deg);
+}
+
+.star-rating button.is-selected {
+  animation: star-select 460ms var(--ease-out);
+}
+
+.star-rating svg {
+  width: 100%;
+  fill: currentColor;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+.action-row--split {
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.word-form {
+  max-width: 520px;
+}
+
+.golden-word {
+  position: absolute;
+  z-index: 7;
+  right: 4%;
+  bottom: 14%;
+  max-width: 45%;
+  color: var(--gold-light);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.7rem, 6vw, 5rem);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 6px 20px rgba(3, 10, 20, 0.74);
+  overflow-wrap: anywhere;
+  animation: golden-word-in 700ms var(--ease-out) both;
+}
+
+@keyframes star-select {
+  0% { transform: translateY(0) scale(0.82) rotate(0); }
+  55% { transform: translateY(-7px) scale(1.14) rotate(-6deg); }
+  100% { transform: translateY(-4px) scale(1) rotate(-3deg); }
+}
+
+@keyframes golden-word-in {
+  from { opacity: 0; filter: blur(8px); transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+
+/* =========================================================
+   Expanded nine-scene responsive adjustments
+   ========================================================= */
+
+@media (max-width: 840px) {
+  .brand-mark__text {
+    max-width: 140px;
+  }
+
+  .scene-stage--name {
+    grid-template-rows: 1fr auto;
+  }
+
+  .scene-stage--name .krishna-stage {
+    width: min(62vw, 250px);
+  }
+
+  .name-form,
+  .word-form {
+    gap: 7px;
+  }
+
+  .ornate-input input {
+    min-height: 46px;
+    font-size: 0.98rem;
+  }
+
+  .name-gate__note {
+    display: none;
+  }
+
+  .cinematic__character {
+    right: 6%;
+    bottom: 12%;
+  }
+
+  .krishna-stage--cinematic {
+    width: min(72vw, 300px);
+  }
+
+  .cinematic--phase-2 .cinematic__character,
+  .cinematic--phase-3 .cinematic__character {
+    right: 50%;
+  }
+
+  .cinematic__caption {
+    bottom: 74px;
+    width: 48vw;
+    font-size: 1.02rem;
+  }
+
+  .cinematic__controls {
+    right: 16px;
+    bottom: 56px;
+    gap: 8px;
+  }
+
+  .cinematic__controls .story-btn {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .garden-content {
+    gap: 10px;
+  }
+
+  .garden-objects {
+    gap: 6px;
+  }
+
+  .garden-object {
+    min-height: 68px;
+    padding: 5px 2px;
+  }
+
+  .garden-object > svg,
+  .garden-object .living-butterfly {
+    width: 30px;
+    height: 32px;
+  }
+
+  .garden-object span {
+    font-size: 0.6rem;
+  }
+
+  .garden-lotus-bloom {
+    display: none;
+  }
+
+  .held-origami {
+    top: 29%;
+    left: 61%;
+    width: 52px;
+  }
+
+  .rating-butterfly,
+  .word-butterfly {
+    top: 13%;
+    right: 2%;
+    width: 86px;
+  }
+
+  .star-rating {
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .star-rating button {
+    width: min(14vw, 48px);
+  }
+
+  .golden-word {
+    right: 2%;
+    bottom: 28%;
+    max-width: 42%;
+    font-size: clamp(2.2rem, 11vw, 3.4rem);
+  }
+}
+
+@media (max-width: 390px), (max-height: 700px) and (max-width: 840px) {
+  .scene-stage--name .krishna-stage,
+  .scene-stage--rating .krishna-stage,
+  .scene-stage--word .krishna-stage {
+    width: min(50vw, 200px);
+  }
+
+  .name-form label,
+  .word-form label {
+    display: none;
+  }
+
+  .garden-object span {
+    display: none;
+  }
+
+  .garden-object {
+    min-height: 48px;
+  }
+
+  .cinematic__caption {
+    display: none;
+  }
+
+  .rating-butterfly,
+  .word-butterfly {
+    width: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic__camera,
+  .cinematic__forest,
+  .cinematic__sunbeams,
+  .cinematic__character,
+  .cinematic__progress i,
+  .creation-character,
+  .star-rating button,
+  .golden-word {
+    animation: none !important;
+  }
+}
