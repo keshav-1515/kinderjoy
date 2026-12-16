@@ -13,6 +13,12 @@
   background: transparent;
 }
 
+.scene-stage--garden .garden-performance--feather,
+.scene-stage--garden .garden-performance--lotus {
+  position: fixed;
+  inset: 0;
+}
+
 .scene-stage--garden .garden-performance--feather.is-settled,
 .scene-stage--garden .garden-performance--lotus.is-settled {
   visibility: visible;
@@ -42,10 +48,10 @@
 }
 
 .scene-stage--garden .peacock-cinematic__frame {
-  top: 24%;
-  left: 73%;
-  width: min(35vw, 470px);
-  height: min(59vh, 530px);
+  top: 28%;
+  left: 80%;
+  width: min(30vw, 410px);
+  height: min(53vh, 470px);
   filter: brightness(.82) saturate(1.08) drop-shadow(0 20px 20px rgba(1, 9, 19, .48));
 }
 
@@ -66,10 +72,10 @@
 .scene-stage--garden .lotus-cinematic__water {
   z-index: 3;
   top: auto;
-  right: 3%;
+  right: -2%;
   bottom: 13%;
   left: auto;
-  width: 54%;
+  width: 43%;
   height: 24%;
   border: 2px solid rgba(205, 230, 255, .42);
   border-radius: 50%;
@@ -81,10 +87,10 @@
 
 .scene-stage--garden .lotus-cinematic__hero {
   z-index: 8;
-  top: 42%;
-  left: 71%;
-  width: min(28vw, 350px);
-  height: min(36vh, 320px);
+  top: 45%;
+  left: 80%;
+  width: min(22vw, 295px);
+  height: min(31vh, 275px);
 }
 
 .scene-stage--garden .lotus-cinematic__hero-frame {
@@ -96,7 +102,7 @@
   top: 43%;
   right: 0;
   bottom: 3%;
-  left: 39%;
+  left: 58%;
 }
 
 .scene-stage--garden .lotus-cinematic__field-flower {
@@ -107,9 +113,9 @@
 .scene-stage--garden .lotus-cinematic__arrangement {
   z-index: 10;
   top: 46%;
-  right: 57%;
+  right: 0;
   bottom: -9%;
-  left: 2%;
+  left: 56%;
 }
 
 .scene-stage--garden .lotus-cinematic__arrangement-flower {
@@ -121,6 +127,25 @@
   z-index: 12;
 }
 
+.scene-stage--garden.has-garden-feather .seated-garden-krishna,
+.scene-stage--garden.has-garden-lotus .seated-garden-krishna,
+.scene-stage--garden.has-garden-flute .seated-garden-krishna {
+  width: clamp(220px, 23vw, 300px);
+  transform: translate3d(-20%, 13%, 0);
+  transform-origin: 50% 100%;
+}
+
+.scene-stage--garden .seated-garden-krishna__reaction--flute {
+  inset: -4% -8% 0;
+  background-image: url('/assets/creation/seated/krishna-seat-flute.png');
+  background-position: 50% 100%;
+  background-size: contain;
+}
+
+.scene-stage--garden.has-garden-flute .seated-garden-krishna {
+  aspect-ratio: 466 / 696;
+}
+
 .scene-stage--garden .garden-content {
   z-index: 30;
 }
@@ -128,6 +153,16 @@
 .scene-stage--garden .garden-performance-controls {
   position: relative;
   z-index: 40;
+}
+
+@media (min-width: 841px) {
+  .scene-stage--garden.has-garden-feather.is-performance-running .garden-performance-controls,
+  .scene-stage--garden.has-garden-lotus.is-performance-running .garden-performance-controls {
+    position: fixed;
+    right: 32px;
+    bottom: 72px;
+    width: min(46vw, 500px);
+  }
 }
 
 .scene-stage--garden.is-performance-running .garden-content .speech {
@@ -151,9 +186,9 @@
 
   .scene-stage--garden .peacock-cinematic__frame {
     top: 25%;
-    left: 72%;
-    width: 55vw;
-    height: 38vh;
+    left: 84%;
+    width: 45vw;
+    height: 34vh;
   }
 
   .scene-stage--garden .peacock-cinematic__camera {
@@ -161,24 +196,24 @@
   }
 
   .scene-stage--garden .lotus-cinematic__water {
-    right: -8%;
+    right: -14%;
     bottom: 35%;
-    width: 68%;
+    width: 55%;
     height: 16%;
   }
 
   .scene-stage--garden .lotus-cinematic__hero {
-    top: 38%;
-    left: 72%;
-    width: 47vw;
-    height: 30vh;
+    top: 40%;
+    left: 83%;
+    width: 38vw;
+    height: 25vh;
   }
 
   .scene-stage--garden .lotus-cinematic__field {
     top: 42%;
     right: 0;
     bottom: 28%;
-    left: 47%;
+    left: 61%;
   }
 
   .scene-stage--garden .lotus-cinematic__field-flower {
@@ -188,9 +223,9 @@
 
   .scene-stage--garden .lotus-cinematic__arrangement {
     top: 51%;
-    right: 58%;
+    right: -4%;
     bottom: 18%;
-    left: -4%;
+    left: 58%;
   }
 
   .scene-stage--garden .lotus-cinematic__arrangement-flower {
@@ -205,20 +240,28 @@
   .scene-stage--garden .butterfly-gathering__butterfly:nth-child(n + 41) {
     display: none;
   }
+
+  .scene-stage--garden.has-garden-feather .seated-garden-krishna,
+  .scene-stage--garden.has-garden-lotus .seated-garden-krishna,
+  .scene-stage--garden.has-garden-flute .seated-garden-krishna {
+    width: min(43vw, 178px);
+    transform: translate3d(-38%, 15%, 0);
+  }
 }
 
 @media (max-width: 430px), (max-height: 700px) {
   .scene-stage--garden .peacock-cinematic__frame {
     top: 23%;
-    left: 75%;
-    width: 53vw;
-    height: 34vh;
+    left: 85%;
+    width: 43vw;
+    height: 31vh;
   }
 
   .scene-stage--garden .lotus-cinematic__hero {
-    top: 37%;
-    width: 46vw;
-    height: 27vh;
+    top: 39%;
+    left: 84%;
+    width: 36vw;
+    height: 23vh;
   }
 }
 

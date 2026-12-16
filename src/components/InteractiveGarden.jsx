@@ -72,7 +72,9 @@ function GardenPerformance({ active, settled, runKey }) {
 
 function SeatedGardenKrishna({ active }) {
   const frame = active === 'flute' ? 50 : active === 'feather' || active === 'lotus' ? 75 : 100
-  return <div className={`seated-garden-krishna seated-garden-krishna--${active || 'idle'}`} role="img" aria-label={active === 'butterfly' ? 'Krishna seated beneath the tree, smiling at the butterflies' : active === 'feather' ? 'Krishna turns to watch the peacock dance' : active === 'lotus' ? 'Krishna admires the blooming pond' : active === 'flute' ? 'Krishna raises his flute and plays peacefully' : 'Krishna seated peacefully beneath the tree'}><span className="seated-garden-krishna__rest" /><span className="seated-garden-krishna__reaction" style={{ backgroundPosition: `${frame}% 50%` }} /></div>
+  const reactionClass = active === 'flute' ? 'seated-garden-krishna__reaction seated-garden-krishna__reaction--flute' : 'seated-garden-krishna__reaction'
+  const reactionStyle = active === 'flute' ? undefined : { backgroundPosition: `${frame}% 50%` }
+  return <div className={`seated-garden-krishna seated-garden-krishna--${active || 'idle'}`} role="img" aria-label={active === 'butterfly' ? 'Krishna seated beneath the tree, smiling at the butterflies' : active === 'feather' ? 'Krishna turns to watch the peacock dance' : active === 'lotus' ? 'Krishna admires the blooming pond' : active === 'flute' ? 'Krishna raises his flute and plays peacefully' : 'Krishna seated peacefully beneath the tree'}><span className="seated-garden-krishna__rest" /><span className={reactionClass} style={reactionStyle} /></div>
 }
 
 export default function InteractiveGarden({ onNext, onSparkle, audioEnabled, audioMuted, onStartFluteAudio, onToggleAudio, onToggleMute, onReplayAudio }) {
