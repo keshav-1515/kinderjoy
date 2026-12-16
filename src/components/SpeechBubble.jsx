@@ -7,6 +7,7 @@ export default function SpeechBubble({
   bubbleKey,
   className = '',
   onComplete,
+  titlePauseMs = 0,
 }) {
   const reducedMotion = useMemo(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false
@@ -36,17 +37,27 @@ export default function SpeechBubble({
 
     setRevealedCount(0)
     let count = 0
-    const timer = window.setInterval(() => {
-      count += 1
-      setRevealedCount(count)
-      if (count >= totalWords) {
-        window.clearInterval(timer)
-        onComplete?.()
-      }
-    }, 68)
+    let wordTimer
+    const beginWords = () => {
+      wordTimer = window.setInterval(() => {
+        count += 1
+        setRevealedCount(count)
+        if (count >= totalWords) {
+          window.clearInterval(wordTimer)
+          onComplete?.()
+        }
+      }, 68)
+    }
+    const pauseTimer = titlePauseMs > 0
+      ? window.setTimeout(beginWords, titlePauseMs)
+      : null
+    if (!pauseTimer) beginWords()
 
-    return () => window.clearInterval(timer)
-  }, [bubbleKey, totalWords, reducedMotion, onComplete])
+    return () => {
+      if (pauseTimer) window.clearTimeout(pauseTimer)
+      if (wordTimer) window.clearInterval(wordTimer)
+    }
+  }, [bubbleKey, totalWords, reducedMotion, onComplete, titlePauseMs])
 
   const isRevealing = revealedCount < totalWords
 

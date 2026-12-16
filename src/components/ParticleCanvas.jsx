@@ -135,10 +135,10 @@ export default function ParticleCanvas({
       ctx.clearRect(0, 0, width, height)
 
       const curScene = sceneRef.current
-      const isNight = curScene === 0 || curScene === 2 || curScene === 6 || curScene === 7 || curScene === 8
-      const showPetals = curScene > 0 && curScene < 8
+      const isNight = curScene === 0 || curScene === 2 || curScene === 5 || curScene === 6 || curScene === 7
+      const showPetals = curScene > 0 && curScene < 7
 
-      if (fadeRef.current && curScene === 8) {
+      if (fadeRef.current && curScene === 7) {
         globalFireflyMult = Math.max(0.28, globalFireflyMult - 0.0018)
       } else {
         globalFireflyMult = Math.min(1, globalFireflyMult + 0.02)

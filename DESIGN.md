@@ -94,7 +94,7 @@ components:
 
 The interface is a premium animated classical Indian storybook: deep moonlit scenery, antique-gold filigree, warm paper dialogue, and one consistent flat-cartoon Krishna who carries the entire journey. The visual tone is magical and celebratory but calm, respectful, friendly, and explicitly non-romantic.
 
-The first viewport establishes the signature composition immediately: Krishna, a visibly connected ivory-and-gold speech bubble, and the name gate. That composition then anchors a centralized nine-scene journey—name, welcome, 22-second cinematic, interactive garden, Keshav's birthday, butterfly branch, optional rating, optional Unicode one-word response, and Keshav's goodbye/replay.
+The first viewport is deliberately anonymous: a full-screen silver-white cloud curtain with warm atmospheric light and no thematic clues. After a short cloud-only beat, the clouds form a neutral name portal containing only the required prompt, field, and Continue action. Correct verification unlocks one continuous butterfly-led transition into the signature Krishna-and-connected-speech-bubble composition. That reveal anchors a centralized eight-scene journey—cloud gate, Krishna welcome, interactive garden, Keshav's birthday, butterfly branch, optional rating, optional Unicode one-word response, and Keshav's goodbye/replay.
 
 **Key Characteristics:**
 
@@ -103,10 +103,11 @@ The first viewport establishes the signature composition immediately: Krishna, a
 - Connected speech bubbles and touch-first controls instead of conventional cards or dashboards.
 - Authored scene phases, sprite-frame animation, parallax, transforms, and canvas particles with a reduced-motion equivalent.
 - A private, client-only keepsake: responses remain in volatile state and are never stored, tracked, or submitted.
+- A suspense-first opening that withholds Krishna, Vrindavan, the butterfly, and all birthday clues until the correct name is accepted.
 
 ## Colors
 
-Midnight Blue is the cinematic field; Warm Ivory and Story Ink create the readable paper layer. Antique Gold supplies heritage detail and primary action, Peacock Green marks interactive energy, Lotus Pink is a sparing focus and floral accent, and Moonlight Silver supports night atmosphere.
+Midnight Blue is the cinematic field after verification; Warm Ivory and Story Ink create the readable paper layer. Antique Gold supplies heritage detail and primary action, Peacock Green marks interactive energy, Lotus Pink is a sparing focus and floral accent, and Moonlight Silver carries the anonymous cloud opening.
 
 ### Primary
 
@@ -155,13 +156,15 @@ Midnight Blue is the cinematic field; Warm Ivory and Story Ink create the readab
 
 ## Layout
 
-The story is a fixed, single-stage `100svh` experience with safe-area-aware chrome and no page scroll. Desktop uses a centered two-column scene grid—Krishna/props on the left and dialogue/actions on the right—with a maximum dialogue width of 520px. At 840px and below it becomes a vertical visual-over-dialogue composition; at 390px or compact heights, art and copy compress again while controls retain usable targets. The layout must remain free of horizontal scroll from 360px through 1440px.
+The story is a fixed, single-stage `100svh` experience with safe-area-aware chrome and no page scroll. The opening gate uses a centered neutral portal with edge-to-edge layered clouds. After verification, desktop uses a centered two-column scene grid—Krishna/props on the left and dialogue/actions on the right—with a maximum dialogue width of 520px. At 840px and below it becomes a vertical visual-over-dialogue composition; at 390px or compact heights, art and copy compress again while controls retain usable targets. The layout must remain free of horizontal scroll from 360px through 1440px.
 
-Spacing follows a compact 8–24px rhythm, with generous in-bubble padding and tighter clusters for related controls. The utility bar, nine-step lotus progress, audio control, skip action, and safe-area offsets remain anchored independently of scene content.
+Spacing follows a compact 8–24px rhythm, with generous in-bubble padding and tighter clusters for related controls. The utility bar, eight-step lotus progress, audio control, skip action, and safe-area offsets remain anchored independently of scene content and stay hidden during the suspense and reveal.
 
 **The Connected Character Rule.** Krishna and the speech bubble must read as one conversation: the desktop tail points left toward him; the mobile tail points upward toward him.
 
-**The Central Journey Rule.** All nine scenes replace content inside one stable stage rather than becoming separate pages or stacked sections.
+**The Central Journey Rule.** All eight scenes replace content inside one stable stage rather than becoming separate pages or stacked sections.
+
+**The Mystery Gate Rule.** Before Dharani is accepted, no Krishna, butterfly, flute, Vrindavan plate, story chrome, birthday copy, sender name, or religious symbol may render visually or accessibly.
 
 ## Elevation & Depth
 
@@ -184,7 +187,7 @@ The form language pairs jharokha-inspired corners and rotated lotus-progress dia
 
 ### Krishna Avatar
 
-Use only the exact flat raster assets in `public/assets/creation/`: the portrait for the idle name gate, and the walk/action sprite sheets for every other pose. Animation is achieved through sprite-frame positioning, transforms, aura, notes, or hand glows—not by redrawing the face, costume, ornaments, peacock feather, flute, or body.
+Use the supplied flat raster assets and the approved generated seated turn sheet in `public/assets/creation/`, and never mount them before successful name verification. The opening uses five real illustrated viewpoints rather than rotating, mirroring, stretching, or warping a static character.
 
 ### Speech Bubble
 
@@ -201,15 +204,17 @@ Use only the exact flat raster assets in `public/assets/creation/`: the portrait
 
 ### Inputs / Fields
 
-The ivory 52px field sits inside a dark, gold-bordered wrapper with two small diamond ornaments. Focus changes the border to Lotus Pink and adds the focus halo. Errors stay live, concise, and high-contrast; both the name gate and one-word response retain client-only values.
+The opening ivory 52px field sits inside a dark, silver-bordered wrapper with two small diamond ornaments so it remains thematically neutral; later fields use the gold system. Focus changes the border to Lotus Pink and adds the focus halo. The name error is exact, live, and high-contrast; both the name gate and one-word response retain client-only values.
 
 ### Utility Bar
 
-The transparent night-gradient header includes the butterfly brand mark, nine-step lotus progress, and a labeled flute control. Audio begins off and only starts after explicit visitor activation. Mobile keeps the 44px audio target and hides only the redundant text label.
+The transparent night-gradient header includes the butterfly brand mark, eight-step lotus progress, and a labeled flute control. It does not render during the cloud gate or Krishna reveal. Audio begins off and only starts after explicit visitor activation. Mobile keeps the 44px audio target and hides only the redundant text label.
 
 ### Interactive Garden
 
-Four labeled, pressed-state buttons—feather, lotus, flute, and butterfly—form a four-column group. Each has a visual icon and programmatic label; activation changes the Peacock Green surface and triggers one bounded story response.
+Four labeled, pressed-state objects—feather, lotus, flute, and yellow butterfly—form a compact four-column group. Each has a visual icon and programmatic label; activation launches one bounded, replayable performance without replacing the original moonlit Vrindavan plate. Krishna, the Kadamba tree, moon, Yamuna, temples, grass, pond, and reflections remain visible throughout. The feather sends a golden trail across the garden before a detailed six-stage peacock enters and dances on the open grass to Krishna's right. The lotus sends light toward the existing pond, opens a six-stage botanical bloom, awakens 32 staggered field flowers, and gathers a restrained foreground arrangement near Krishna. Flute adds glow, ribbons, reflection, responsive butterflies, and a real local public-domain bansuri recording. Butterfly keeps Krishna visible and releases 72 independently paced butterflies on desktop and 40 on mobile across six wing silhouettes, eight palettes, and multiple depth layers before the original yellow guide returns. The original dialogue line for each object remains unchanged.
+
+Replay and skip/stop controls appear after selection, while Continue remains available at all times. The flute performance has working play, pause, mute, unmute, and replay controls. Playback starts only from an explicit visitor action, uses the locally stored public-domain `bansuri-public-domain.mp3`, prevents overlapping tracks, and stops when leaving the garden.
 
 ### Rating
 
@@ -217,13 +222,13 @@ Five 44–54px star buttons form a real radio group. Selection is reflected with
 
 ### Motion
 
-React state controls discrete scene transitions, cinematic phases, and visitor choices. Continuous work stays in CSS transforms, sprite background positioning, or a canvas `requestAnimationFrame` loop backed by refs. The 22-second cinematic uses four timed phases and offers skip, replay, and continue. `prefers-reduced-motion` removes continuous animation, reveals speech immediately, and completes the cinematic without delay.
+React state controls discrete scene transitions, opening phases, visitor choices, and the garden's single-performance controller. Continuous work stays in CSS transforms, filters, sprite background positioning, or a canvas `requestAnimationFrame` loop backed by refs. After the cloud reveal, the yellow butterfly follows a decelerating 6.8-second approach. Its actual `animationend` contact event—not an unrelated timer—places it on Krishna's shoulder and triggers a brief reaction pause followed by a 6.27-second five-pose seated turn. Dialogue mounts only when the final front-facing pose finishes. `prefers-reduced-motion` preserves the same causal order using a shorter illustrated dissolve. Garden performances use authored 24–30 second timelines, pause-safe timers for the flute visual, discreet return controls, and reduced-motion completion states.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** preserve the exact nine-scene sequence, first-viewport name gate, butterfly branch, optional responses, and Keshav goodbye/replay.
+- **Do** preserve the exact eight-scene sequence, clue-free cloud opening, Dharani-only gate, butterfly branch, optional responses, and Keshav goodbye/replay.
 - **Do** preserve local fonts, active-scene asset loading, compositor-friendly transforms, sprite frames, and canvas-based particles.
 - **Do** keep every actionable target at least 44px, maintain visible keyboard focus, and test 360–1440px without horizontal scroll.
 - **Do** keep all responses in memory only, with no storage, analytics, tracking, network submission, or remote recording.
@@ -236,3 +241,4 @@ React state controls discrete scene transitions, cinematic phases, and visitor c
 - **Don't** run per-frame animation through React renders or eagerly preload every scene asset.
 - **Don't** force audio, motion, rating, or a written response.
 - **Don't** disconnect the speech bubble from Krishna or place long ivory text directly on complex scenery.
+- **Don't** leak Krishna, butterflies, flutes, peacock feathers, Vrindavan, birthday information, Kinder Joy, Keshav, religious symbols, or flute audio before successful verification.

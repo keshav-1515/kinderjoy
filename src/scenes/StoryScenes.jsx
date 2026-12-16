@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import AnimatedButterfly from '../components/AnimatedButterfly.jsx'
 import { GiftBoxSurprise, KinderJoyReveal, OrigamiButterfly } from '../components/Decorations.jsx'
 import KrishnaAvatar from '../components/KrishnaAvatar.jsx'
@@ -12,47 +12,62 @@ export function NameVerificationScene({
   onNameChange,
   onSubmit,
 }) {
-  const prompt = error
-    ? 'Invalid User! (Expected: Dharani)'
-    : 'Before we begin, may I know your name?'
+  const [portalReady, setPortalReady] = useState(false)
+  const reducedMotion = useMemo(
+    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    [],
+  )
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setPortalReady(true), reducedMotion ? 80 : 1800)
+    return () => window.clearTimeout(timer)
+  }, [reducedMotion])
 
   return (
-    <div className={`scene-stage scene-stage--cloud-gate ${error ? 'has-name-error' : ''} ${accepted ? 'is-name-accepted' : ''}`}>
+    <div className={`scene-stage scene-stage--cloud-gate ${portalReady ? 'is-portal-ready' : ''} ${error ? 'has-name-error' : ''} ${accepted ? 'is-name-accepted' : ''}`}>
       <div className="cloud-gate__clouds" aria-hidden="true">
         <span className="cloud-gate__cloud cloud-gate__cloud--one" />
         <span className="cloud-gate__cloud cloud-gate__cloud--two" />
         <span className="cloud-gate__cloud cloud-gate__cloud--three" />
         <span className="cloud-gate__cloud cloud-gate__cloud--four" />
+        <span className="cloud-gate__cloud cloud-gate__cloud--five" />
+        <span className="cloud-gate__cloud cloud-gate__cloud--six" />
       </div>
 
-      <div className="cloud-gate" aria-label="Name portal">
+      <div className="cloud-gate__portal-light" aria-hidden="true" />
+
+      {portalReady && <div className="cloud-gate" aria-label="Name verification" aria-hidden={accepted || undefined}>
         <div className="cloud-gate__halo" aria-hidden="true" />
-        <p className="cloud-gate__prompt" aria-live="polite">{accepted ? 'Opening...' : prompt}</p>
+        <p className="cloud-gate__prompt">Before we begin, may I know your name?</p>
 
-        {!accepted && (
-          <form className="name-form" onSubmit={onSubmit} noValidate>
-            <label htmlFor="visitor-name">Name</label>
-            <div className="ornate-input">
-              <input
-                id="visitor-name"
-                name="visitor-name"
-                type="text"
-                value={enteredName}
-                onChange={(event) => onNameChange(event.target.value)}
-                placeholder="Enter your name"
-                autoComplete="off"
-                autoCapitalize="words"
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'name-error' : undefined}
-              />
-            </div>
-            {error && <p id="name-error" className="form-message form-message--error">Please check the name and try again.</p>}
-            <PrimaryButton type="submit">Let&apos;s Begin</PrimaryButton>
-          </form>
-        )}
+        <form className="name-form" onSubmit={onSubmit} noValidate>
+          <label className="sr-only" htmlFor="visitor-name">Enter your name</label>
+          <div className="ornate-input">
+            <input
+              id="visitor-name"
+              name="visitor-name"
+              type="text"
+              value={enteredName}
+              onChange={(event) => onNameChange(event.target.value)}
+              placeholder="Enter your name"
+              autoComplete="off"
+              autoCapitalize="words"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'name-error' : undefined}
+              autoFocus
+              disabled={accepted}
+            />
+          </div>
+          {error && <p id="name-error" className="form-message form-message--error" role="alert">Invalid User! (Expected: Dharani)</p>}
+          <PrimaryButton type="submit" disabled={accepted}>Continue</PrimaryButton>
+        </form>
+      </div>}
 
-        {!accepted && <p className="name-gate__note">Nothing entered here is sent or saved.</p>}
-      </div>
+      <p className="sr-only" aria-live="polite">
+        {!portalReady && 'Soft clouds are moving.'}
+        {portalReady && !accepted && 'The cloud portal is ready for your name.'}
+        {accepted && 'The portal is opening.'}
+      </p>
     </div>
   )
 }
@@ -60,6 +75,7 @@ export function NameVerificationScene({
 export function WelcomeScene({ onNext }) {
   const [revealPhase, setRevealPhase] = useState(0)
   const [doneSpeaking, setDoneSpeaking] = useState(false)
+  const contactTimerRef = useRef(null)
   const handleComplete = useCallback(() => setDoneSpeaking(true), [])
   const reducedMotion = useMemo(
     () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
@@ -67,21 +83,30 @@ export function WelcomeScene({ onNext }) {
   )
 
   useEffect(() => {
-    if (reducedMotion) {
-      setRevealPhase(4)
-      return undefined
+    const cloudTimer = window.setTimeout(() => setRevealPhase(1), reducedMotion ? 120 : 300)
+    const flightTimer = window.setTimeout(() => setRevealPhase(2), reducedMotion ? 850 : 5600)
+    return () => {
+      window.clearTimeout(cloudTimer)
+      window.clearTimeout(flightTimer)
+      if (contactTimerRef.current) window.clearTimeout(contactTimerRef.current)
     }
-
-    const timers = [
-      window.setTimeout(() => setRevealPhase(1), 900),
-      window.setTimeout(() => setRevealPhase(2), 2600),
-      window.setTimeout(() => setRevealPhase(3), 5000),
-      window.setTimeout(() => setRevealPhase(4), 6500),
-    ]
-    return () => timers.forEach((timer) => window.clearTimeout(timer))
   }, [reducedMotion])
 
-  const revealComplete = revealPhase >= 4
+  const handleButterflyContact = useCallback((event) => {
+    if (event.target !== event.currentTarget || event.animationName !== 'cloud-guide-flight') return
+    setRevealPhase(3)
+    contactTimerRef.current = window.setTimeout(() => {
+      setRevealPhase(4)
+      contactTimerRef.current = null
+    }, reducedMotion ? 260 : 620)
+  }, [reducedMotion])
+
+  const handleTurnComplete = useCallback((event) => {
+    if (event.target !== event.currentTarget || event.animationName !== 'krishna-turn-final') return
+    setRevealPhase(5)
+  }, [])
+
+  const revealComplete = revealPhase >= 5
 
   return (
     <div className={`scene-stage scene-stage--dialogue scene-stage--cloud-reveal reveal-phase-${revealPhase}`}>
@@ -92,14 +117,25 @@ export function WelcomeScene({ onNext }) {
       </div>
 
       <div className="scene-stage__visual cloud-reveal__visual">
-        <KrishnaAvatar
-          pose={revealPhase >= 3 ? 'wave' : 'flute'}
-          animated
-          showNotes={revealPhase >= 2 && revealPhase < 3}
-          className="krishna-stage--tree-reveal"
-        />
-        <AnimatedButterfly mode="cloud-guide" />
-        <div className="tree-seat-foreground" aria-hidden="true"><span /><span /><span /></div>
+        <div className="reveal-world-motion" aria-hidden="true">
+          <span className="reveal-world-motion__sunbeam" />
+          <span className="reveal-world-motion__leaf reveal-world-motion__leaf--one" />
+          <span className="reveal-world-motion__leaf reveal-world-motion__leaf--two" />
+          <span className="reveal-world-motion__petal reveal-world-motion__petal--one" />
+          <span className="reveal-world-motion__petal reveal-world-motion__petal--two" />
+          <span className="reveal-world-motion__petal reveal-world-motion__petal--three" />
+          <span className="reveal-world-motion__water" />
+        </div>
+        <div className="krishna-reveal__poses" role="img" aria-label={revealPhase < 3 ? 'Krishna seated beneath the tree, facing away and playing his flute' : revealPhase < 5 ? 'Krishna slowly turning after a yellow butterfly lands on his shoulder' : 'Krishna seated beneath the tree, smiling toward you'}>
+          <span className="krishna-turn-frame krishna-turn-frame--back" aria-hidden="true" />
+          <span className="krishna-turn-frame krishna-turn-frame--three-quarter-back" aria-hidden="true" />
+          <span className="krishna-turn-frame krishna-turn-frame--side" aria-hidden="true" />
+          <span className="krishna-turn-frame krishna-turn-frame--three-quarter-front" aria-hidden="true" />
+          <span className="krishna-turn-frame krishna-turn-frame--front" aria-hidden="true" onAnimationEnd={handleTurnComplete} />
+          <span className="krishna-turn-shadow" aria-hidden="true" />
+          <AnimatedButterfly mode="shoulder-turn" />
+        </div>
+        <AnimatedButterfly mode="cloud-guide" onAnimationEnd={handleButterflyContact} />
       </div>
 
       <div className={`scene-stage__content dialogue-stack cloud-reveal__dialogue ${revealComplete ? 'is-visible' : ''}`}>
@@ -109,6 +145,7 @@ export function WelcomeScene({ onNext }) {
               bubbleKey="welcome-after-clouds"
               title="Hey Dharani!"
               lines={['Not every surprise needs a reason.']}
+              titlePauseMs={650}
               onComplete={handleComplete}
             />
             <div className="action-row">
@@ -119,15 +156,17 @@ export function WelcomeScene({ onNext }) {
       </div>
 
       {!revealComplete && (
-        <button className="text-action cloud-reveal__skip" type="button" onClick={() => setRevealPhase(4)}>
-          Reveal now
+        <button className="text-action cloud-reveal__skip" type="button" onClick={() => setRevealPhase(5)}>
+          Skip animation
         </button>
       )}
 
-      <div className="cloud-reveal__caption" aria-live="polite">
-        <span className={revealPhase >= 1 && revealPhase < 3 ? 'is-visible' : ''}>Follow the butterfly...</span>
-        <span className={revealPhase >= 3 && !revealComplete ? 'is-visible' : ''}>He heard you arrive.</span>
-      </div>
+      <p className="sr-only" aria-live="polite">
+        {revealPhase === 1 && 'The clouds begin to open. A butterfly flies toward a nearby tree.'}
+        {revealPhase === 2 && 'Krishna is beneath the tree, playing his flute.'}
+        {revealPhase === 3 && 'The yellow butterfly lands gently on Krishna’s shoulder.'}
+        {revealPhase === 4 && 'Krishna notices the butterfly and turns toward you.'}
+      </p>
     </div>
   )
 }

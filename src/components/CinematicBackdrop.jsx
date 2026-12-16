@@ -34,8 +34,8 @@ export default function CinematicBackdrop({ scene }) {
     )
   }
 
-  const isNight = scene === 2 || scene === 6 || scene === 7 || scene === 8
-  const isGolden = scene === 4
+  const isNight = scene === 2 || scene === 5 || scene === 6 || scene === 7
+  const isGolden = scene === 3
 
   const plateSrc = isGolden
     ? './assets/backgrounds/vrindavan-golden-garden.webp'

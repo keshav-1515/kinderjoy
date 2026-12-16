@@ -93,7 +93,7 @@ GitHub Actions will automatically redeploy the updated site within a minute or t
 - **Characters**: Exact transparent Krishna artwork copied from `pet/assets/` into `public/assets/creation/`. The original `pet` files are not changed.
 - **Environments**: Custom Vrindavan plates in `public/assets/backgrounds/` (`vrindavan-night-wide.webp`, `vrindavan-night-portrait.webp`, `vrindavan-twilight-garden.webp`, `vrindavan-golden-garden.webp`).
 - **Fonts**: Bundled locally via `@fontsource` (`Cinzel Decorative`, `Cormorant Garamond`, `Playfair Display`, `Poppins`, `Great Vibes`).
-- **Music & Chimes**: Synthesized locally in `src/audio/fluteAudio.js` via the Web Audio API; disabled until the visitor taps the flute icon.
+- **Bansuri & Chimes**: The flute interaction uses a local public-domain bansuri recording by Prithoo from Wikimedia Commons; small interface chimes remain locally synthesized. Nothing plays before an explicit visitor action. See `public/assets/audio/LICENSE.txt`.
 
 ## Current Artwork Limitation
 

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { vrindavanAudio } from './audio/fluteAudio.js'
 import CinematicBackdrop from './components/CinematicBackdrop.jsx'
-import CinematicSequence from './components/CinematicSequence.jsx'
 import { JharokhaFiligree } from './components/Decorations.jsx'
 import InteractiveGarden from './components/InteractiveGarden.jsx'
 import ParticleCanvas from './components/ParticleCanvas.jsx'
@@ -16,7 +15,7 @@ import {
   WelcomeScene,
 } from './scenes/StoryScenes.jsx'
 
-const TOTAL_SCENES = 9
+const TOTAL_SCENES = 8
 const FINAL_SCENE = TOTAL_SCENES - 1
 
 export default function App() {
@@ -31,6 +30,7 @@ export default function App() {
   const [wordError, setWordError] = useState('')
   const [isLeaving, setIsLeaving] = useState(false)
   const [audioEnabled, setAudioEnabled] = useState(false)
+  const [audioMuted, setAudioMuted] = useState(false)
   const [confettiBurst, setConfettiBurst] = useState(0)
   const [sparkleBurst, setSparkleBurst] = useState(0)
   const [fadeFireflies, setFadeFireflies] = useState(false)
@@ -46,23 +46,34 @@ export default function App() {
     nameTimerRef.current = null
   }, [])
 
-  useEffect(() => () => {
-    clearTimers()
-    vrindavanAudio.destroy()
+  useEffect(() => {
+    vrindavanAudio.ensureTrack()
+    return () => {
+      clearTimers()
+      vrindavanAudio.destroy()
+    }
   }, [clearTimers])
+
+  useEffect(() => {
+    document.title = scene === 0 ? 'Welcome' : 'A Little Surprise'
+  }, [scene])
 
   const transitionToScene = useCallback((nextScene) => {
     clearTimers()
+    if (nextScene !== 2) {
+      vrindavanAudio.disable()
+      setAudioEnabled(false)
+    }
     setIsLeaving(true)
 
     const commit = () => {
       setScene(nextScene)
-      if (nextScene !== 5) setButterflyChoice(null)
-      if (nextScene === 4) {
+      if (nextScene !== 4) setButterflyChoice(null)
+      if (nextScene === 3) {
         setConfettiBurst((value) => value + 1)
         vrindavanAudio.playChime()
       }
-      if (nextScene === 5 || nextScene === 6) {
+      if (nextScene === 4 || nextScene === 5) {
         setSparkleBurst((value) => value + 1)
         vrindavanAudio.playSparkle()
       }
@@ -78,15 +89,49 @@ export default function App() {
     }, 280)
   }, [clearTimers])
 
+  const handleStartFluteAudio = useCallback(async ({ restart = false } = {}) => {
+    vrindavanAudio.setMuted(audioMuted)
+    try {
+      const enabled = await vrindavanAudio.enable({ restart })
+      if (enabled) setAudioEnabled(true)
+    } catch {
+      setAudioEnabled(false)
+    }
+  }, [audioMuted])
+
   const handleToggleAudio = useCallback(async () => {
     if (audioEnabled) {
       vrindavanAudio.disable()
       setAudioEnabled(false)
       return
     }
-    const enabled = await vrindavanAudio.enable()
-    if (enabled) setAudioEnabled(true)
+    vrindavanAudio.setMuted(false)
+    try {
+      const enabled = await vrindavanAudio.enable()
+      if (enabled) {
+        setAudioEnabled(true)
+        setAudioMuted(false)
+      }
+    } catch {
+      setAudioEnabled(false)
+    }
   }, [audioEnabled])
+
+  const handleToggleMute = useCallback(() => {
+    const nextMuted = !audioMuted
+    vrindavanAudio.setMuted(nextMuted)
+    setAudioMuted(nextMuted)
+  }, [audioMuted])
+
+  const handleReplayAudio = useCallback(async () => {
+    vrindavanAudio.setMuted(audioMuted)
+    try {
+      const enabled = await vrindavanAudio.replay()
+      if (enabled) setAudioEnabled(true)
+    } catch {
+      setAudioEnabled(false)
+    }
+  }, [audioMuted])
 
   const handleNameSubmit = useCallback((event) => {
     event.preventDefault()
@@ -102,7 +147,11 @@ export default function App() {
     setNameAccepted(true)
     setSparkleBurst((value) => value + 1)
     vrindavanAudio.playSparkle()
-    nameTimerRef.current = window.setTimeout(() => transitionToScene(1), 650)
+    nameTimerRef.current = window.setTimeout(() => {
+      nameTimerRef.current = null
+      setScene(1)
+      window.requestAnimationFrame(() => storyRef.current?.focus({ preventScroll: true }))
+    }, 1400)
   }, [enteredName, transitionToScene])
 
   const handleButterflyChoice = useCallback((choice) => {
@@ -152,9 +201,9 @@ export default function App() {
       {scene > 0 && (
         <ParticleCanvas scene={scene} confettiBurst={confettiBurst} sparkleBurst={sparkleBurst} fadeFireflies={fadeFireflies} />
       )}
-      {scene > 0 && <JharokhaFiligree />}
+      {scene > 1 && <JharokhaFiligree />}
 
-      {scene > 0 && (
+      {scene > 1 && (
         <UtilityBar
           scene={scene}
           totalScenes={TOTAL_SCENES}
@@ -178,22 +227,25 @@ export default function App() {
           />
         )}
         {scene === 1 && <WelcomeScene onNext={() => transitionToScene(2)} />}
-        {scene === 2 && <CinematicSequence onSkip={() => transitionToScene(3)} onNext={() => transitionToScene(3)} />}
-        {scene === 3 && (
+        {scene === 2 && (
           <InteractiveGarden
-            onNext={() => transitionToScene(4)}
+            onNext={() => transitionToScene(3)}
             onSparkle={() => {
               setSparkleBurst((value) => value + 1)
               vrindavanAudio.playSparkle()
             }}
             audioEnabled={audioEnabled}
-            onFlute={() => vrindavanAudio.playSparkle()}
+            audioMuted={audioMuted}
+            onStartFluteAudio={handleStartFluteAudio}
+            onToggleAudio={handleToggleAudio}
+            onToggleMute={handleToggleMute}
+            onReplayAudio={handleReplayAudio}
           />
         )}
-        {scene === 4 && <KinderJoyScene onNext={() => transitionToScene(5)} />}
-        {scene === 5 && <ButterflyScene choice={butterflyChoice} onChoose={handleButterflyChoice} onNext={() => transitionToScene(6)} />}
-        {scene === 6 && <RatingScene rating={rating} onRate={setRating} onNext={() => transitionToScene(7)} onSkip={() => transitionToScene(7)} />}
-        {scene === 7 && (
+        {scene === 3 && <KinderJoyScene onNext={() => transitionToScene(4)} />}
+        {scene === 4 && <ButterflyScene choice={butterflyChoice} onChoose={handleButterflyChoice} onNext={() => transitionToScene(5)} />}
+        {scene === 5 && <RatingScene rating={rating} onRate={setRating} onNext={() => transitionToScene(6)} onSkip={() => transitionToScene(6)} />}
+        {scene === 6 && (
           <OneWordScene
             draft={wordDraft}
             submittedWord={submittedWord}
@@ -203,18 +255,18 @@ export default function App() {
               if (wordError) setWordError('')
             }}
             onSubmit={handleWordSubmit}
-            onNext={() => transitionToScene(8)}
-            onSkip={() => transitionToScene(8)}
+            onNext={() => transitionToScene(7)}
+            onSkip={() => transitionToScene(7)}
           />
         )}
-        {scene === 8 && <GoodbyeScene onRestart={resetExperience} />}
+        {scene === 7 && <GoodbyeScene onRestart={resetExperience} />}
       </main>
 
-      {scene > 0 && scene < FINAL_SCENE && scene !== 2 && (
+      {scene > 1 && scene < FINAL_SCENE && (
         <button className="skip-story-btn" type="button" onClick={() => transitionToScene(FINAL_SCENE)}>Skip to goodbye</button>
       )}
 
-      {scene > 0 && <div className="privacy-whisper">No tracking · responses are not saved or sent</div>}
+      {scene > 1 && <div className="privacy-whisper">No tracking · responses are not saved or sent</div>}
     </div>
   )
 }

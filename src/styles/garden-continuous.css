@@ -1,0 +1,234 @@
+/* Final cascade for the continuous Vrindavan stage. Kept separate so legacy
+   standalone-performance rules cannot replace the original garden. */
+
+.scene-stage--garden .garden-performance,
+.scene-stage--garden .garden-performance--feather,
+.scene-stage--garden .garden-performance--lotus,
+.scene-stage--garden .garden-performance--flute,
+.scene-stage--garden .garden-performance--butterfly {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.scene-stage--garden .garden-performance--feather.is-settled,
+.scene-stage--garden .garden-performance--lotus.is-settled {
+  visibility: visible;
+  opacity: 1;
+}
+
+.scene-stage--garden .peacock-cinematic,
+.scene-stage--garden .lotus-cinematic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.scene-stage--garden .peacock-cinematic__garden,
+.scene-stage--garden .peacock-cinematic__foreground,
+.scene-stage--garden .lotus-cinematic__garden {
+  display: none;
+}
+
+.scene-stage--garden .peacock-cinematic__camera {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  animation: none;
+}
+
+.scene-stage--garden .peacock-cinematic__frame {
+  top: 24%;
+  left: 73%;
+  width: min(35vw, 470px);
+  height: min(59vh, 530px);
+  filter: brightness(.82) saturate(1.08) drop-shadow(0 20px 20px rgba(1, 9, 19, .48));
+}
+
+.scene-stage--garden .peacock-cinematic__frame--1 { animation: vrindavan-peacock-arrive 6.4s .7s cubic-bezier(.22,.61,.23,1) both; }
+.scene-stage--garden .peacock-cinematic__frame--2 { animation: vrindavan-peacock-pause 4.8s 6.1s ease-in-out both; }
+.scene-stage--garden .peacock-cinematic__frame--3 { animation: vrindavan-peacock-open 5s 10.2s ease-in-out both; }
+.scene-stage--garden .peacock-cinematic__frame--4 { animation: vrindavan-peacock-open 5s 13.8s ease-in-out both; }
+.scene-stage--garden .peacock-cinematic__frame--5 { animation: vrindavan-peacock-dance 9.3s 17s ease-in-out both; }
+.scene-stage--garden .peacock-cinematic__frame--6 { animation: vrindavan-peacock-finale 5.4s 22.5s ease-in-out both; }
+
+.scene-stage--garden .peacock-cinematic__transition-feather {
+  z-index: 13;
+  top: 54%;
+  left: 31%;
+  animation: integrated-feather-flight 5.2s cubic-bezier(.23,.72,.24,1) both;
+}
+
+.scene-stage--garden .lotus-cinematic__water {
+  z-index: 3;
+  top: auto;
+  right: 3%;
+  bottom: 13%;
+  left: auto;
+  width: 54%;
+  height: 24%;
+  border: 2px solid rgba(205, 230, 255, .42);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(219, 231, 246, .2), transparent 68%);
+  filter: none;
+  transform: none;
+  animation: integrated-water-ripples 2.6s 2.4s ease-out 5;
+}
+
+.scene-stage--garden .lotus-cinematic__hero {
+  z-index: 8;
+  top: 42%;
+  left: 71%;
+  width: min(28vw, 350px);
+  height: min(36vh, 320px);
+}
+
+.scene-stage--garden .lotus-cinematic__hero-frame {
+  filter: brightness(.88) saturate(.94) drop-shadow(0 18px 20px rgba(2,9,20,.34));
+}
+
+.scene-stage--garden .lotus-cinematic__field {
+  z-index: 7;
+  top: 43%;
+  right: 0;
+  bottom: 3%;
+  left: 39%;
+}
+
+.scene-stage--garden .lotus-cinematic__field-flower {
+  width: 145px;
+  height: 180px;
+}
+
+.scene-stage--garden .lotus-cinematic__arrangement {
+  z-index: 10;
+  top: 46%;
+  right: 57%;
+  bottom: -9%;
+  left: 2%;
+}
+
+.scene-stage--garden .lotus-cinematic__arrangement-flower {
+  width: 180px;
+  height: 240px;
+}
+
+.scene-stage--garden .seated-garden-krishna {
+  z-index: 12;
+}
+
+.scene-stage--garden .garden-content {
+  z-index: 30;
+}
+
+.scene-stage--garden .garden-performance-controls {
+  position: relative;
+  z-index: 40;
+}
+
+.scene-stage--garden.is-performance-running .garden-content .speech {
+  opacity: .22;
+  filter: saturate(.72);
+  transform: translateY(-5px) scale(.96);
+}
+
+.scene-stage--garden.is-performance-running .garden-objects,
+.scene-stage--garden.is-performance-running .garden-content > .action-row {
+  opacity: .18;
+  pointer-events: none;
+  transform: translateY(6px) scale(.97);
+}
+
+@media (max-width: 840px) {
+  .scene-stage--garden .garden-performance--feather,
+  .scene-stage--garden .garden-performance--lotus {
+    z-index: 9;
+  }
+
+  .scene-stage--garden .peacock-cinematic__frame {
+    top: 25%;
+    left: 72%;
+    width: 55vw;
+    height: 38vh;
+  }
+
+  .scene-stage--garden .peacock-cinematic__camera {
+    animation: none;
+  }
+
+  .scene-stage--garden .lotus-cinematic__water {
+    right: -8%;
+    bottom: 35%;
+    width: 68%;
+    height: 16%;
+  }
+
+  .scene-stage--garden .lotus-cinematic__hero {
+    top: 38%;
+    left: 72%;
+    width: 47vw;
+    height: 30vh;
+  }
+
+  .scene-stage--garden .lotus-cinematic__field {
+    top: 42%;
+    right: 0;
+    bottom: 28%;
+    left: 47%;
+  }
+
+  .scene-stage--garden .lotus-cinematic__field-flower {
+    width: 92px;
+    height: 120px;
+  }
+
+  .scene-stage--garden .lotus-cinematic__arrangement {
+    top: 51%;
+    right: 58%;
+    bottom: 18%;
+    left: -4%;
+  }
+
+  .scene-stage--garden .lotus-cinematic__arrangement-flower {
+    width: 118px;
+    height: 154px;
+  }
+
+  .scene-stage--garden .butterfly-gathering__butterfly:nth-child(n + 31):nth-child(-n + 40) {
+    display: block;
+  }
+
+  .scene-stage--garden .butterfly-gathering__butterfly:nth-child(n + 41) {
+    display: none;
+  }
+}
+
+@media (max-width: 430px), (max-height: 700px) {
+  .scene-stage--garden .peacock-cinematic__frame {
+    top: 23%;
+    left: 75%;
+    width: 53vw;
+    height: 34vh;
+  }
+
+  .scene-stage--garden .lotus-cinematic__hero {
+    top: 37%;
+    width: 46vw;
+    height: 27vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-stage--garden .peacock-cinematic__camera {
+    animation: none !important;
+  }
+
+  .scene-stage--garden .peacock-cinematic__frame--5 {
+    opacity: .86;
+    transform: translate3d(-50%, 0, 0) scale(.8);
+  }
+}

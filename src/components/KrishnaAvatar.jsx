@@ -21,6 +21,7 @@ export default function KrishnaAvatar({
   showGiftGlow = false,
   showNotes = false,
   animated = false,
+  ariaHidden = false,
 }) {
   const isPortrait = pose === 'idle'
   const isWalk = pose === 'walk'
@@ -29,7 +30,7 @@ export default function KrishnaAvatar({
     : `creation-character creation-character--sheet creation-character--${pose} ${isWalk ? 'is-walking' : ''} ${animated ? 'is-animated-pose' : ''}`
 
   return (
-    <div className={`krishna-stage krishna-stage--${pose} ${className}`}>
+    <div className={`krishna-stage krishna-stage--${pose} ${className}`} aria-hidden={ariaHidden || undefined}>
       <div className="krishna-aura" aria-hidden="true" />
       <div className="krishna-ground-shadow" aria-hidden="true" />
       {showNotes && <FluteNotes />}

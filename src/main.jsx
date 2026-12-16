@@ -12,6 +12,7 @@ import '@fontsource/poppins/600.css'
 import '@fontsource/great-vibes/400.css'
 import App from './App.jsx'
 import './styles/storybook.css'
+import './styles/garden-continuous.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

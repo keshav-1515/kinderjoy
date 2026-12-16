@@ -21,12 +21,14 @@ export function PrimaryButton({
   className = '',
   highlight = false,
   type = 'button',
+  disabled = false,
 }) {
   return (
     <button
       className={`story-btn story-btn--${variant} ${highlight ? 'is-highlighted' : ''} ${className}`}
       type={type}
       onClick={onClick}
+      disabled={disabled}
     >
       <span>{children}</span>
       <svg viewBox="0 0 28 18" aria-hidden="true">

@@ -54,6 +54,18 @@ a:focus-visible {
   background: var(--gold-light);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .skip-link {
   position: fixed;
   z-index: 120;
@@ -860,6 +872,13 @@ a:focus-visible {
   transform: translateY(1px);
 }
 
+.story-btn:disabled {
+  cursor: default;
+  filter: saturate(0.55);
+  opacity: 0.58;
+  transform: none;
+}
+
 .story-btn.is-highlighted {
   box-shadow: 0 12px 28px rgba(244, 215, 124, 0.28), 0 3px 0 #7f5a0d;
 }
@@ -1310,6 +1329,1624 @@ a:focus-visible {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* =========================================================
+   Continuous living Vrindavan — integrated garden direction
+   ========================================================= */
+
+.scene-stage--garden {
+  overflow: hidden;
+}
+
+.garden-performance,
+.garden-performance--feather,
+.garden-performance--lotus,
+.garden-performance--butterfly,
+.garden-performance--flute {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.garden-performance--feather.is-settled,
+.garden-performance--lotus.is-settled {
+  visibility: visible;
+  opacity: 1;
+}
+
+.seated-garden-krishna {
+  z-index: 12;
+  animation: seated-krishna-breathe 4.8s ease-in-out infinite alternate;
+}
+
+.seated-garden-krishna > span {
+  transition: opacity 720ms ease, filter 720ms ease;
+}
+
+.seated-garden-krishna__rest {
+  background-position: 100% 50%;
+  opacity: 1;
+}
+
+.seated-garden-krishna__reaction {
+  opacity: 0;
+  filter: brightness(1.05) saturate(1.04);
+}
+
+.seated-garden-krishna:not(.seated-garden-krishna--idle) .seated-garden-krishna__rest {
+  opacity: 0;
+}
+
+.seated-garden-krishna:not(.seated-garden-krishna--idle) .seated-garden-krishna__reaction {
+  opacity: 1;
+}
+
+.garden-objects {
+  width: min(100%, 390px);
+  margin-inline: auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.garden-object {
+  min-height: 82px;
+  padding: 8px 5px 7px;
+  border: 1px solid rgba(244, 215, 124, 0.56);
+  border-radius: 48% 48% 44% 44%;
+  background: radial-gradient(circle at 50% 32%, rgba(30, 102, 98, 0.72), rgba(4, 18, 31, 0.82) 68%);
+  box-shadow: 0 12px 28px rgba(2, 9, 20, 0.34), inset 0 0 22px rgba(244, 215, 124, 0.08);
+  backdrop-filter: blur(7px);
+}
+
+.garden-object::after {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 30px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 239, 179, 0.24);
+  filter: blur(7px);
+  content: '';
+  transform: translateX(-50%);
+}
+
+.garden-object:hover,
+.garden-object.is-active {
+  border-color: #f4d77c;
+  background: radial-gradient(circle at 50% 30%, rgba(45, 145, 127, 0.88), rgba(4, 25, 38, 0.9) 72%);
+  box-shadow: 0 15px 30px rgba(2, 9, 20, 0.38), 0 0 20px rgba(244, 215, 124, 0.2);
+  transform: translateY(-5px) scale(1.025);
+}
+
+.garden-object:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.garden-object > svg,
+.garden-object .living-butterfly {
+  width: 40px;
+  height: 43px;
+  filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.26));
+}
+
+.scene-stage--garden.is-performance-running .garden-content .speech {
+  opacity: 0.22;
+  filter: saturate(0.72);
+  transform: translateY(-5px) scale(0.96);
+  transition: opacity 460ms ease, transform 460ms var(--ease-out), filter 460ms ease;
+}
+
+.scene-stage--garden.is-performance-running .garden-objects,
+.scene-stage--garden.is-performance-running .garden-content > .action-row {
+  opacity: 0.18;
+  pointer-events: none;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 420ms ease, transform 420ms var(--ease-out);
+}
+
+.garden-performance-controls {
+  position: relative;
+  z-index: 40;
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: rgba(4, 18, 31, 0.78);
+  box-shadow: 0 12px 26px rgba(2, 9, 20, 0.32);
+  backdrop-filter: blur(10px);
+}
+
+.garden-performance-controls > div {
+  gap: 16px;
+}
+
+.garden-audio-status {
+  position: relative;
+  z-index: 40;
+  color: rgba(255, 244, 219, 0.86);
+}
+
+/* Peacock: one grounded performance on the right side of Krishna. */
+.peacock-cinematic {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  animation: none;
+}
+
+.peacock-cinematic__camera {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  animation: none;
+}
+
+.peacock-cinematic__frame {
+  top: 24%;
+  left: 73%;
+  width: min(35vw, 470px);
+  height: min(59vh, 530px);
+  filter: brightness(0.82) saturate(1.08) drop-shadow(0 20px 20px rgba(1, 9, 19, 0.48));
+}
+
+.peacock-cinematic__frame--1 { animation: vrindavan-peacock-arrive 6.4s .7s cubic-bezier(.22,.61,.23,1) both; }
+.peacock-cinematic__frame--2 { animation: vrindavan-peacock-pause 4.8s 6.1s ease-in-out both; }
+.peacock-cinematic__frame--3 { animation: vrindavan-peacock-open 5s 10.2s ease-in-out both; }
+.peacock-cinematic__frame--4 { animation: vrindavan-peacock-open 5s 13.8s ease-in-out both; }
+.peacock-cinematic__frame--5 { animation: vrindavan-peacock-dance 9.3s 17s ease-in-out both; }
+.peacock-cinematic__frame--6 { animation: vrindavan-peacock-finale 5.4s 22.5s ease-in-out both; }
+
+.peacock-cinematic__ground-shadow {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  bottom: 15%;
+  width: min(27vw, 360px);
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(2, 12, 23, 0.46);
+  filter: blur(12px);
+  animation: grounded-shadow-arrive 7s ease both;
+}
+
+.peacock-cinematic__magic-trail {
+  position: absolute;
+  z-index: 3;
+  top: 48%;
+  right: 23%;
+  width: 28vw;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(244, 215, 124, .88), transparent);
+  filter: blur(2px) drop-shadow(0 0 8px #f4d77c);
+  transform-origin: right center;
+  animation: garden-magic-travel 4.2s .4s ease-out both;
+}
+
+.peacock-cinematic__transition-feather {
+  z-index: 13;
+  top: 54%;
+  left: 31%;
+  animation: integrated-feather-flight 5.2s cubic-bezier(.23,.72,.24,1) both;
+}
+
+.peacock-cinematic__foreground,
+.peacock-cinematic__garden,
+.lotus-cinematic__garden {
+  display: none;
+}
+
+.peacock-cinematic.is-settled .peacock-cinematic__frame {
+  animation: none;
+  opacity: 0;
+}
+
+.peacock-cinematic.is-settled .peacock-cinematic__frame--2 {
+  opacity: .84;
+  transform: translate3d(-50%, 3%, 0) scale(.72);
+}
+
+/* Lotus: pond-first bloom, then a restrained gathering around Krishna. */
+.lotus-cinematic {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  animation: none;
+}
+
+.lotus-cinematic__travelling-light {
+  position: absolute;
+  z-index: 15;
+  top: 51%;
+  left: 34%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff0ae;
+  box-shadow: 0 0 12px #fff0ae, 0 0 28px #d4af37;
+  animation: lotus-light-to-pond 4.2s ease-out both;
+}
+
+.lotus-cinematic__water {
+  z-index: 3;
+  top: auto;
+  right: 3%;
+  bottom: 13%;
+  left: auto;
+  width: 54%;
+  height: 24%;
+  border: 2px solid rgba(205, 230, 255, 0.42);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(219, 231, 246, 0.2), transparent 68%);
+  filter: none;
+  animation: integrated-water-ripples 2.6s 2.4s ease-out 5;
+}
+
+.lotus-cinematic__hero {
+  z-index: 8;
+  top: 42%;
+  left: 71%;
+  width: min(28vw, 350px);
+  height: min(36vh, 320px);
+  transform: translateX(-50%);
+}
+
+.lotus-cinematic__hero-frame {
+  filter: brightness(0.88) saturate(0.94) drop-shadow(0 18px 20px rgba(2, 9, 20, 0.34));
+}
+
+.lotus-cinematic__field {
+  z-index: 7;
+  top: 43%;
+  right: 0;
+  bottom: 3%;
+  left: 39%;
+}
+
+.lotus-cinematic__field-flower {
+  width: 145px;
+  height: 180px;
+}
+
+.lotus-cinematic__field-flower--1 { filter: grayscale(.72) brightness(1.2) drop-shadow(0 10px 12px rgba(2,9,20,.26)); }
+.lotus-cinematic__field-flower--2 { filter: hue-rotate(38deg) saturate(.72) brightness(.96) drop-shadow(0 10px 12px rgba(2,9,20,.26)); }
+.lotus-cinematic__field-flower--3 { filter: hue-rotate(285deg) saturate(.58) brightness(1.16) drop-shadow(0 10px 12px rgba(2,9,20,.26)); }
+.lotus-cinematic__field-flower--4 { filter: hue-rotate(78deg) saturate(.66) brightness(1.05) drop-shadow(0 10px 12px rgba(2,9,20,.26)); }
+
+.lotus-cinematic__arrangement {
+  z-index: 10;
+  top: 46%;
+  right: 57%;
+  bottom: -9%;
+  left: 2%;
+}
+
+.lotus-cinematic__arrangement-flower {
+  width: 180px;
+  height: 240px;
+  filter: brightness(.9) saturate(.88) drop-shadow(0 14px 15px rgba(2,9,20,.28));
+}
+
+.lotus-cinematic.is-settled .lotus-cinematic__hero-frame--6 {
+  animation: none;
+  opacity: .78;
+  transform: translateY(0) scale(.84);
+}
+
+/* Butterfly finale: more depth and selective light, never a neon cloud. */
+.garden-performance--butterfly {
+  z-index: 14;
+}
+
+.butterfly-gathering::before,
+.butterfly-gathering::after {
+  position: absolute;
+  inset: 12% 8% 18%;
+  background: radial-gradient(circle at 44% 46%, rgba(255, 238, 167, .18), transparent 32%), radial-gradient(circle at 70% 28%, rgba(132, 222, 220, .13), transparent 22%);
+  filter: blur(13px);
+  content: '';
+  animation: butterfly-atmosphere 7s ease-in-out infinite alternate;
+}
+
+.butterfly-gathering::after {
+  inset: 6% 2% 10%;
+  background: radial-gradient(circle, rgba(255, 244, 219, .42) 0 1px, transparent 2px) 0 0 / 62px 58px;
+  opacity: .35;
+  filter: blur(.4px);
+}
+
+.butterfly-gathering__butterfly:nth-child(n + 49) {
+  width: clamp(18px, 2.4vw, 34px);
+  opacity: .76;
+  filter: blur(.65px) drop-shadow(0 5px 8px rgba(4, 11, 22, .22));
+}
+
+.has-garden-flute .seated-garden-krishna {
+  filter: drop-shadow(0 18px 24px rgba(3,10,20,.42)) drop-shadow(0 0 24px rgba(244,215,124,.24));
+}
+
+.has-garden-flute .flute-performance__ribbon {
+  opacity: .72;
+}
+
+@keyframes vrindavan-peacock-arrive {
+  0% { opacity: 0; transform: translate3d(30%, 8%, 0) scale(.5); filter: blur(4px) brightness(.7); }
+  20% { opacity: 1; filter: blur(0) brightness(.8); }
+  76% { opacity: 1; transform: translate3d(-50%, 3%, 0) scale(.72); }
+  100% { opacity: 0; transform: translate3d(-52%, 3%, 0) scale(.73); }
+}
+
+@keyframes vrindavan-peacock-pause {
+  0%,100% { opacity: 0; transform: translate3d(-50%, 3%, 0) scale(.7); }
+  18%,78% { opacity: 1; transform: translate3d(-50%, 2%, 0) scale(.74); }
+}
+
+@keyframes vrindavan-peacock-open {
+  0%,100% { opacity: 0; transform: translate3d(-50%, 3%, 0) scale(.72); }
+  22%,76% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(.8); }
+}
+
+@keyframes vrindavan-peacock-dance {
+  0%,100% { opacity: 0; transform: translate3d(-50%, 1%, 0) scale(.79); }
+  15%,84% { opacity: 1; }
+  36% { transform: translate3d(-55%, -1%, 0) scale(.84) rotate(-1deg); }
+  60% { transform: translate3d(-45%, 0, 0) scale(.86) rotate(1deg); }
+}
+
+@keyframes vrindavan-peacock-finale {
+  0%,100% { opacity: 0; transform: translate3d(-50%, 0, 0) scale(.82); }
+  20%,76% { opacity: 1; transform: translate3d(-50%, -1%, 0) scale(.86); }
+}
+
+@keyframes grounded-shadow-arrive { from { opacity: 0; transform: scaleX(.35); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes garden-magic-travel { 0% { opacity: 0; transform: translateX(-45%) scaleX(.12); } 20%,70% { opacity: 1; } 100% { opacity: 0; transform: translateX(25%) scaleX(1); } }
+@keyframes integrated-feather-flight { 0% { opacity: 0; transform: translate3d(-12vw,14vh,0) rotate(-14deg) scale(.45); } 20%,72% { opacity: 1; } 100% { opacity: 0; transform: translate3d(38vw,-24vh,0) rotate(18deg) scale(.84); } }
+@keyframes lotus-light-to-pond { 0% { opacity: 0; transform: translate3d(-6vw,10vh,0) scale(.3); } 18%,78% { opacity: 1; } 100% { opacity: 0; transform: translate3d(42vw,16vh,0) scale(1.2); } }
+@keyframes integrated-water-ripples { 0% { opacity: 0; transform: scale(.35); } 34% { opacity: .7; } 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes butterfly-atmosphere { from { opacity: .36; transform: scale(.96); } to { opacity: .72; transform: scale(1.04); } }
+
+@media (max-width: 840px) {
+  .garden-content {
+    z-index: 30;
+    gap: 8px;
+  }
+
+  .garden-content .speech {
+    padding: 14px 17px;
+  }
+
+  .garden-objects {
+    width: min(100%, 330px);
+    gap: 9px;
+  }
+
+  .garden-object {
+    min-height: 60px;
+    padding: 5px 2px;
+  }
+
+  .garden-object > svg,
+  .garden-object .living-butterfly {
+    width: 31px;
+    height: 34px;
+  }
+
+  .garden-performance--feather,
+  .garden-performance--lotus {
+    z-index: 9;
+  }
+
+  .peacock-cinematic__frame {
+    top: 25%;
+    left: 72%;
+    width: 55vw;
+    height: 38vh;
+  }
+
+  .peacock-cinematic__ground-shadow {
+    right: 0;
+    bottom: 38%;
+    width: 50vw;
+    height: 28px;
+  }
+
+  .peacock-cinematic__transition-feather {
+    top: 46%;
+    left: 18%;
+  }
+
+  .lotus-cinematic__water {
+    right: -8%;
+    bottom: 35%;
+    width: 68%;
+    height: 16%;
+  }
+
+  .lotus-cinematic__hero {
+    top: 38%;
+    left: 72%;
+    width: 47vw;
+    height: 30vh;
+  }
+
+  .lotus-cinematic__field {
+    top: 42%;
+    left: 47%;
+    bottom: 28%;
+  }
+
+  .lotus-cinematic__field-flower {
+    width: 92px;
+    height: 120px;
+  }
+
+  .lotus-cinematic__field-flower:nth-child(n + 25),
+  .lotus-cinematic__arrangement-flower:nth-child(n + 10) {
+    display: none;
+  }
+
+  .lotus-cinematic__arrangement {
+    top: 51%;
+    right: 58%;
+    bottom: 18%;
+    left: -4%;
+  }
+
+  .lotus-cinematic__arrangement-flower {
+    width: 118px;
+    height: 154px;
+  }
+
+  .butterfly-gathering__butterfly:nth-child(n + 13):nth-child(-n + 40) {
+    display: block;
+  }
+
+  .butterfly-gathering__butterfly:nth-child(n + 41) {
+    display: none;
+  }
+}
+
+@media (max-width: 430px), (max-height: 700px) {
+  .seated-garden-krishna {
+    width: min(51vw, 205px);
+    transform: translateY(13%);
+  }
+
+  .garden-performance-controls {
+    padding: 5px 9px;
+    font-size: .62rem;
+  }
+
+  .garden-performance-controls > div {
+    gap: 11px;
+  }
+
+  .garden-performance-controls .text-action {
+    min-height: 34px;
+  }
+
+  .peacock-cinematic__frame {
+    top: 23%;
+    left: 75%;
+    width: 53vw;
+    height: 34vh;
+  }
+
+  .lotus-cinematic__hero {
+    top: 37%;
+    width: 46vw;
+    height: 27vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seated-garden-krishna,
+  .butterfly-gathering::before,
+  .butterfly-gathering::after {
+    animation: none;
+  }
+
+  .peacock-cinematic__magic-trail,
+  .peacock-cinematic__transition-feather,
+  .lotus-cinematic__travelling-light {
+    display: none;
+  }
+
+  .peacock-cinematic__frame--5 {
+    opacity: .86;
+    transform: translate3d(-50%, 0, 0) scale(.8);
+  }
+}
+
+/* =========================================================
+   Mystery cloud gate & post-name Krishna reveal
+   ========================================================= */
+
+.scene-0 .story-viewport {
+  padding-top: 0;
+}
+
+.backdrop--mystery {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(255, 232, 170, 0.22), transparent 30%),
+    linear-gradient(180deg, #42536a 0%, #71839a 46%, #c6d0db 100%);
+}
+
+.mystery-sky {
+  position: absolute;
+  inset: -8%;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(18, 31, 50, 0.38), transparent 45%),
+    radial-gradient(ellipse at 50% 78%, rgba(255, 239, 204, 0.34), transparent 58%);
+}
+
+.mystery-sky__moon-glow {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: min(62vw, 760px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 243, 213, 0.32), rgba(219, 231, 246, 0.08) 38%, transparent 70%);
+  filter: blur(10px);
+  transform: translateX(-50%);
+}
+
+.mystery-sky__mist {
+  position: absolute;
+  width: 74%;
+  height: 34%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 18% 62%, rgba(228, 235, 243, 0.72) 0%, rgba(228, 235, 243, 0.5) 20%, transparent 48%),
+    radial-gradient(ellipse at 40% 45%, rgba(203, 215, 228, 0.76) 0%, rgba(203, 215, 228, 0.54) 27%, transparent 58%),
+    radial-gradient(ellipse at 65% 58%, rgba(223, 231, 240, 0.7) 0%, rgba(223, 231, 240, 0.48) 28%, transparent 60%),
+    radial-gradient(ellipse at 86% 48%, rgba(191, 205, 221, 0.62) 0%, rgba(191, 205, 221, 0.42) 22%, transparent 50%);
+  filter: blur(18px);
+  opacity: 0.72;
+  animation: mystery-mist-drift 16s ease-in-out infinite alternate;
+}
+
+.mystery-sky__mist--one { top: 2%; left: -18%; }
+.mystery-sky__mist--two { right: -22%; bottom: 5%; animation-delay: -5s; }
+.mystery-sky__mist--three { bottom: 24%; left: 14%; width: 84%; opacity: 0.42; animation-delay: -9s; }
+
+.scene-stage--cloud-gate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 7vw, 80px);
+}
+
+.cloud-gate__clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud-gate__clouds::before {
+  position: absolute;
+  inset: -14%;
+  content: '';
+  background:
+    radial-gradient(ellipse at 15% 22%, rgba(247, 249, 252, 0.98) 0 12%, transparent 39%),
+    radial-gradient(ellipse at 46% 18%, rgba(221, 229, 238, 0.96) 0 18%, transparent 46%),
+    radial-gradient(ellipse at 82% 26%, rgba(244, 247, 250, 0.98) 0 15%, transparent 42%),
+    radial-gradient(ellipse at 18% 72%, rgba(216, 226, 236, 0.98) 0 18%, transparent 47%),
+    radial-gradient(ellipse at 54% 78%, rgba(244, 247, 250, 0.98) 0 19%, transparent 48%),
+    radial-gradient(ellipse at 90% 74%, rgba(207, 219, 232, 0.96) 0 18%, transparent 45%),
+    linear-gradient(180deg, rgba(220, 229, 238, 0.96), rgba(180, 194, 209, 0.94));
+  filter: blur(18px);
+  opacity: 1;
+  transform: scale(1.08);
+  transition: opacity 1.1s ease, transform 1.8s var(--ease-out), filter 1.1s ease;
+}
+
+.cloud-gate__cloud {
+  position: absolute;
+  width: min(56vw, 720px);
+  height: min(38vw, 430px);
+  background:
+    radial-gradient(ellipse at 22% 64%, rgba(238, 243, 249, 0.84) 0%, rgba(238, 243, 249, 0.58) 24%, transparent 52%),
+    radial-gradient(ellipse at 48% 45%, rgba(213, 223, 234, 0.86) 0%, rgba(213, 223, 234, 0.62) 31%, transparent 64%),
+    radial-gradient(ellipse at 77% 64%, rgba(229, 236, 244, 0.76) 0%, rgba(229, 236, 244, 0.5) 27%, transparent 56%);
+  filter: blur(14px);
+  opacity: 0.9;
+  animation: cloud-gate-breathe 8s ease-in-out infinite alternate;
+  transition: transform 1.6s var(--ease-out), opacity 1s ease;
+}
+
+.cloud-gate__cloud--one { top: -6%; left: -10%; }
+.cloud-gate__cloud--two { top: -4%; right: -12%; animation-delay: -2s; }
+.cloud-gate__cloud--three { bottom: -5%; left: -10%; animation-delay: -5s; }
+.cloud-gate__cloud--four { right: -8%; bottom: -4%; animation-delay: -7s; }
+.cloud-gate__cloud--five { top: 30%; left: -22%; width: 76vw; animation-delay: -4s; }
+.cloud-gate__cloud--six { top: 28%; right: -25%; width: 78vw; animation-delay: -6s; }
+
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__clouds::before {
+  opacity: 0.58;
+  filter: blur(26px);
+  transform: scale(1.18);
+}
+
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__cloud--one,
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__cloud--three,
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__cloud--five {
+  transform: translate3d(-16%, 0, 0) scale(1.04);
+}
+
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__cloud--two,
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__cloud--four,
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__cloud--six {
+  transform: translate3d(16%, 0, 0) scale(1.04);
+}
+
+.cloud-gate__portal-light {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(72vw, 760px);
+  height: min(68vh, 620px);
+  border-radius: 46% 54% 52% 48% / 44% 47% 53% 56%;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 252, 243, 0.9), rgba(234, 241, 247, 0.56) 42%, transparent 72%);
+  filter: blur(20px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.58);
+  transition: opacity 1.2s ease, transform 1.8s var(--ease-out), filter 1s ease;
+}
+
+.scene-stage--cloud-gate.is-portal-ready .cloud-gate__portal-light {
+  opacity: 0.78;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.cloud-gate {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: min(100%, 520px);
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  animation: cloud-portal-content-in 820ms var(--ease-out) both;
+}
+
+.cloud-gate__halo {
+  position: absolute;
+  z-index: -1;
+  inset: -36% -28%;
+  background: radial-gradient(ellipse, rgba(238, 244, 250, 0.3) 0%, rgba(185, 202, 222, 0.1) 46%, transparent 72%);
+  filter: blur(14px);
+}
+
+.cloud-gate__prompt {
+  max-width: 28ch;
+  margin: 0;
+  color: #f5f7fb;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+  text-shadow: 0 5px 22px rgba(4, 11, 22, 0.74);
+}
+
+.scene-stage--cloud-gate .name-form {
+  width: min(100%, 440px);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.scene-stage--cloud-gate .name-form label {
+  color: #f5f7fb;
+  text-align: left;
+}
+
+.scene-stage--cloud-gate .ornate-input {
+  background: rgba(25, 37, 54, 0.88);
+  border-color: rgba(246, 249, 252, 0.76);
+  box-shadow: 0 18px 46px rgba(4, 11, 22, 0.44);
+}
+
+.scene-stage--cloud-gate .ornate-input::before,
+.scene-stage--cloud-gate .ornate-input::after {
+  background: var(--moon-silver);
+}
+
+.scene-stage--cloud-gate .story-btn {
+  align-self: center;
+  color: #15233a;
+  background: linear-gradient(180deg, #f7f9fc 0%, #dbe7f6 62%, #b7c8dc 100%);
+  border-color: #8fa6c1;
+  box-shadow: 0 14px 32px rgba(4, 11, 22, 0.36), 0 3px 0 #7189a5;
+}
+
+.scene-stage--cloud-gate .form-message--error {
+  margin: 0;
+  color: #fff0d0;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 3px 16px rgba(4, 11, 22, 0.9);
+}
+
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__portal-light {
+  opacity: 1;
+  filter: blur(12px);
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__clouds::before {
+  opacity: 0.46;
+  transform: scale(1.2);
+}
+
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__cloud--one,
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__cloud--three,
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__cloud--five {
+  opacity: 0.68;
+  transform: translate3d(-22%, 0, 0) scale(1.06);
+}
+
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__cloud--two,
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__cloud--four,
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate__cloud--six {
+  opacity: 0.68;
+  transform: translate3d(22%, 0, 0) scale(1.06);
+}
+
+.scene-stage--cloud-gate.is-name-accepted .cloud-gate {
+  animation: none;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-8px) scale(0.98);
+  transition: opacity 1s ease, filter 1s ease, transform 1.15s var(--ease-out);
+}
+
+.scene-stage--cloud-reveal {
+  overflow: hidden;
+}
+
+.scene-1 .backdrop__motion-layer {
+  animation: reveal-camera-push 18.5s cubic-bezier(0.2, 0.65, 0.24, 1) both;
+}
+
+.reveal-clouds {
+  position: absolute;
+  inset: -8%;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reveal-clouds__bank {
+  position: absolute;
+  top: -12%;
+  width: 70%;
+  height: 124%;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(235, 241, 247, 0.98) 0 18%, transparent 19%),
+    radial-gradient(ellipse at 48% 12%, rgba(207, 219, 232, 0.98) 0 25%, transparent 26%),
+    radial-gradient(ellipse at 76% 30%, rgba(230, 237, 245, 0.98) 0 28%, transparent 29%),
+    radial-gradient(ellipse at 32% 55%, rgba(196, 210, 225, 0.98) 0 34%, transparent 35%),
+    radial-gradient(ellipse at 72% 76%, rgba(225, 234, 243, 0.98) 0 32%, transparent 33%),
+    linear-gradient(180deg, #c7d5e4, #8799ad);
+  filter: blur(8px);
+  will-change: transform;
+  transition: transform 5.4s cubic-bezier(0.4, 0, 0.18, 1), opacity 2.4s ease;
+}
+
+.reveal-clouds__bank--left { left: -18%; }
+.reveal-clouds__bank--right { right: -18%; transform: scaleX(-1); }
+
+.reveal-clouds__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 241, 190, 0.78), rgba(219, 231, 246, 0.18) 30%, transparent 60%);
+  opacity: 0.64;
+  transition: opacity 1.8s ease;
+}
+
+.reveal-phase-1 .reveal-clouds__bank--left { transform: translateX(-26%); }
+.reveal-phase-1 .reveal-clouds__bank--right { transform: translateX(26%) scaleX(-1); }
+.reveal-phase-2 .reveal-clouds__bank--left,
+.reveal-phase-3 .reveal-clouds__bank--left,
+.reveal-phase-4 .reveal-clouds__bank--left,
+.reveal-phase-5 .reveal-clouds__bank--left { transform: translateX(-112%); opacity: 0; }
+.reveal-phase-2 .reveal-clouds__bank--right,
+.reveal-phase-3 .reveal-clouds__bank--right,
+.reveal-phase-4 .reveal-clouds__bank--right,
+.reveal-phase-5 .reveal-clouds__bank--right { transform: translateX(112%) scaleX(-1); opacity: 0; }
+.reveal-phase-2 .reveal-clouds__glow,
+.reveal-phase-3 .reveal-clouds__glow,
+.reveal-phase-4 .reveal-clouds__glow,
+.reveal-phase-5 .reveal-clouds__glow { opacity: 0; }
+
+.cloud-reveal__visual {
+  overflow: visible;
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 1.4s ease, filter 1.6s ease;
+}
+
+.reveal-phase-1 .cloud-reveal__visual { opacity: 0.26; }
+.reveal-phase-2 .cloud-reveal__visual,
+.reveal-phase-3 .cloud-reveal__visual,
+.reveal-phase-4 .cloud-reveal__visual,
+.reveal-phase-5 .cloud-reveal__visual { opacity: 1; filter: blur(0); }
+
+.reveal-world-motion {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reveal-world-motion__sunbeam {
+  position: absolute;
+  top: -18%;
+  left: 18%;
+  width: 32vw;
+  height: 92vh;
+  background: linear-gradient(108deg, transparent 8%, rgba(255, 225, 154, 0.2) 46%, transparent 78%);
+  filter: blur(10px);
+  opacity: 0.7;
+  transform: rotate(-8deg);
+  animation: reveal-sunbeam 7s ease-in-out infinite alternate;
+}
+
+.reveal-world-motion__leaf,
+.reveal-world-motion__petal {
+  position: absolute;
+  display: block;
+  width: 12px;
+  height: 22px;
+  border-radius: 82% 12% 82% 12%;
+  background: #2d6b43;
+  box-shadow: 0 5px 14px rgba(5, 26, 20, 0.34);
+  opacity: 0.72;
+}
+
+.reveal-world-motion__leaf--one { top: 9%; left: 21%; animation: reveal-leaf-sway 4.8s ease-in-out infinite; }
+.reveal-world-motion__leaf--two { top: 17%; left: 34%; width: 9px; height: 18px; animation: reveal-leaf-sway 5.6s -2s ease-in-out infinite reverse; }
+
+.reveal-world-motion__petal {
+  width: 8px;
+  height: 13px;
+  background: #f5c6cf;
+  opacity: 0;
+}
+
+.reveal-world-motion__petal--one { top: 18%; left: 30%; animation: reveal-petal-fall 6.2s 1.4s linear infinite; }
+.reveal-world-motion__petal--two { top: 11%; left: 42%; animation: reveal-petal-fall 7.4s 3.1s linear infinite; }
+.reveal-world-motion__petal--three { top: 24%; left: 15%; animation: reveal-petal-fall 6.8s 4.7s linear infinite; }
+
+.reveal-world-motion__water {
+  position: absolute;
+  right: 14%;
+  bottom: 34%;
+  width: min(34vw, 520px);
+  height: 54px;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 237, 190, 0.38), transparent) 50% 10% / 54% 2px no-repeat,
+    linear-gradient(90deg, transparent, rgba(227, 239, 247, 0.34), transparent) 20% 52% / 72% 2px no-repeat,
+    linear-gradient(90deg, transparent, rgba(255, 237, 190, 0.28), transparent) 80% 88% / 46% 2px no-repeat;
+  opacity: 0.72;
+  animation: reveal-water-shimmer 4.2s ease-in-out infinite alternate;
+}
+
+.krishna-reveal__poses {
+  position: relative;
+  z-index: 6;
+  width: clamp(280px, 28vw, 360px);
+  aspect-ratio: 434.4 / 724;
+  margin-bottom: -10%;
+  transform: translateY(10%);
+  transform-origin: 50% 88%;
+}
+
+.krishna-turn-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/creation/krishna-seated-turn-v1.png');
+  background-repeat: no-repeat;
+  background-size: 500% 100%;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 4px, 0);
+  will-change: opacity, filter, transform;
+}
+
+.krishna-turn-frame--back {
+  background-position: 0% 50%;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.krishna-turn-frame--three-quarter-back { background-position: 25% 50%; }
+.krishna-turn-frame--side { background-position: 50% 50%; }
+.krishna-turn-frame--three-quarter-front { background-position: 75% 50%; }
+.krishna-turn-frame--front { background-position: 100% 50%; }
+
+.krishna-turn-shadow {
+  position: absolute;
+  z-index: -1;
+  right: 9%;
+  bottom: 1.5%;
+  left: 9%;
+  height: 8%;
+  border-radius: 50%;
+  background: rgba(4, 14, 26, 0.45);
+  filter: blur(12px);
+}
+
+.reveal-phase-4 .krishna-turn-frame--back {
+  animation: krishna-turn-back 1.25s ease-in-out both;
+}
+
+.reveal-phase-4 .krishna-turn-frame--three-quarter-back {
+  animation: krishna-turn-step 1.8s 0.65s ease-in-out both;
+}
+
+.reveal-phase-4 .krishna-turn-frame--side {
+  animation: krishna-turn-step 1.8s 1.95s ease-in-out both;
+}
+
+.reveal-phase-4 .krishna-turn-frame--three-quarter-front {
+  animation: krishna-turn-step 1.9s 3.25s ease-in-out both;
+}
+
+.reveal-phase-4 .krishna-turn-frame--front {
+  animation: krishna-turn-final 1.55s 4.72s ease-in-out both;
+}
+
+.reveal-phase-5 .krishna-turn-frame--back,
+.reveal-phase-5 .krishna-turn-frame--three-quarter-back,
+.reveal-phase-5 .krishna-turn-frame--side,
+.reveal-phase-5 .krishna-turn-frame--three-quarter-front {
+  opacity: 0;
+}
+
+.reveal-phase-5 .krishna-turn-frame--front {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.living-butterfly--cloud-guide {
+  position: fixed;
+  z-index: 34;
+  top: 44%;
+  right: 48%;
+  left: auto;
+  width: clamp(54px, 6vw, 78px);
+  opacity: 0;
+  animation: none;
+}
+
+.reveal-phase-2 .living-butterfly--cloud-guide {
+  animation: cloud-guide-flight 6.8s cubic-bezier(0.42, 0.04, 0.24, 1) both;
+}
+
+.living-butterfly--shoulder-turn {
+  position: absolute;
+  z-index: 12;
+  top: 28%;
+  right: 17%;
+  width: clamp(38px, 4.4vw, 56px);
+  opacity: 0;
+  filter: drop-shadow(0 5px 9px rgba(91, 63, 10, 0.34));
+  transform: rotate(-7deg) scale(0.78);
+  transition: opacity 420ms ease, transform 700ms var(--ease-out);
+}
+
+.reveal-phase-3 .living-butterfly--cloud-guide,
+.reveal-phase-4 .living-butterfly--cloud-guide,
+.reveal-phase-5 .living-butterfly--cloud-guide {
+  visibility: hidden;
+}
+
+.reveal-phase-3 .living-butterfly--shoulder-turn,
+.reveal-phase-4 .living-butterfly--shoulder-turn,
+.reveal-phase-5 .living-butterfly--shoulder-turn {
+  opacity: 1;
+  transform: rotate(-4deg) scale(0.82);
+}
+
+.reveal-phase-4 .living-butterfly--shoulder-turn {
+  animation: butterfly-shoulder-anchor 6.27s ease-in-out both;
+}
+
+.reveal-phase-5 .living-butterfly--shoulder-turn {
+  top: 24%;
+  right: 72%;
+}
+
+.cloud-reveal__dialogue {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms ease, transform 720ms var(--ease-out);
+}
+
+.cloud-reveal__dialogue.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cloud-reveal__dialogue .speech__title,
+.cloud-reveal__dialogue .speech__body,
+.cloud-reveal__dialogue .speech__word,
+.cloud-reveal__dialogue .speech__instant {
+  color: #000;
+}
+
+.cloud-reveal__skip {
+  position: absolute;
+  z-index: 36;
+  right: clamp(18px, 3vw, 42px);
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+@keyframes mystery-mist-drift {
+  from { transform: translate3d(-3%, 0, 0) scale(1); }
+  to { transform: translate3d(5%, 2%, 0) scale(1.08); }
+}
+
+@keyframes cloud-portal-content-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+}
+
+@keyframes cloud-gate-breathe {
+  from { transform: translate3d(-2%, 0, 0) scale(1); opacity: 0.56; }
+  to { transform: translate3d(3%, 1%, 0) scale(1.08); opacity: 0.76; }
+}
+
+@keyframes portal-accepted {
+  0% { opacity: 0.5; transform: scale(0.94); }
+  55% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+
+@keyframes cloud-guide-flight {
+  0% { opacity: 0; transform: translate3d(8vw, 8vh, 0) rotate(-10deg) scale(0.66); }
+  10% { opacity: 1; }
+  27% { transform: translate3d(1vw, -2vh, 0) rotate(11deg) scale(0.84); }
+  51% { transform: translate3d(-8vw, -8vh, 0) rotate(-7deg) scale(0.96); }
+  74% { transform: translate3d(-14vw, -12vh, 0) rotate(8deg) scale(0.88); }
+  88% { transform: translate3d(-17vw, -14vh, 0) rotate(-4deg) scale(0.82); }
+  95% { transform: translate3d(-18.2vw, -15vh, 0) rotate(-5deg) scale(0.79); }
+  100% { opacity: 1; transform: translate3d(-18.6vw, -15.3vh, 0) rotate(-5deg) scale(0.78); }
+}
+
+@keyframes krishna-turn-back {
+  0%, 44% { opacity: 1; filter: none; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; filter: blur(4px); transform: translate3d(-4px, 1px, 0); }
+}
+
+@keyframes krishna-turn-step {
+  0% { opacity: 0; filter: blur(4px); transform: translate3d(4px, 2px, 0); }
+  24%, 72% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; filter: blur(4px); transform: translate3d(-4px, -1px, 0); }
+}
+
+@keyframes krishna-turn-final {
+  0% { opacity: 0; filter: blur(4px); transform: translate3d(4px, 2px, 0); }
+  32%, 100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+}
+
+@keyframes butterfly-shoulder-anchor {
+  0%, 17% { top: 28%; right: 17%; transform: rotate(-4deg) scale(0.82); }
+  34% { top: 27%; right: 22%; transform: rotate(2deg) scale(0.8); }
+  56% { top: 25%; right: 42%; transform: rotate(-3deg) scale(0.82); }
+  78% { top: 24%; right: 60%; transform: rotate(2deg) scale(0.81); }
+  100% { top: 24%; right: 72%; transform: rotate(-4deg) scale(0.82); }
+}
+
+@keyframes reveal-camera-follow {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  70% { transform: translate3d(-1.1%, -0.8%, 0) scale(1.035); }
+  100% { transform: translate3d(-1.7%, -1.2%, 0) scale(1.052); }
+}
+
+.reveal-phase-2 .cloud-reveal__visual {
+  animation: reveal-camera-follow 6.8s cubic-bezier(0.32, 0.02, 0.2, 1) both;
+}
+
+.reveal-phase-3 .cloud-reveal__visual,
+.reveal-phase-4 .cloud-reveal__visual,
+.reveal-phase-5 .cloud-reveal__visual {
+  transform: translate3d(-1.7%, -1.2%, 0) scale(1.052);
+}
+
+@keyframes reveal-camera-push {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(1.4%, -0.8%, 0) scale(1.16); }
+}
+
+@keyframes reveal-sunbeam {
+  from { opacity: 0.36; transform: translateX(-3%) rotate(-8deg); }
+  to { opacity: 0.78; transform: translateX(5%) rotate(-5deg); }
+}
+
+@keyframes reveal-leaf-sway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-15deg); }
+  50% { transform: translate3d(12px, 5px, 0) rotate(18deg); }
+}
+
+@keyframes reveal-petal-fall {
+  0% { opacity: 0; transform: translate3d(0, -8vh, 0) rotate(0); }
+  14% { opacity: 0.78; }
+  78% { opacity: 0.62; }
+  100% { opacity: 0; transform: translate3d(18vw, 72vh, 0) rotate(420deg); }
+}
+
+@keyframes reveal-water-shimmer {
+  from { opacity: 0.38; transform: translateX(-3%) scaleX(0.92); }
+  to { opacity: 0.82; transform: translateX(4%) scaleX(1.08); }
+}
+
+@media (max-width: 840px) {
+  .scene-stage--cloud-gate {
+    display: flex;
+    padding: 22px 18px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .cloud-gate {
+    gap: 14px;
+  }
+
+  .cloud-gate__prompt {
+    font-size: clamp(1.65rem, 7vw, 2.15rem);
+  }
+
+  .scene-stage--cloud-reveal {
+    grid-template-rows: 1fr auto;
+  }
+
+  .krishna-reveal__poses {
+    width: min(58vw, 235px);
+    margin-bottom: 0;
+  }
+
+  .living-butterfly--cloud-guide {
+    top: 42%;
+    right: 46%;
+    width: 58px;
+  }
+
+  .living-butterfly--shoulder-turn {
+    width: 38px;
+  }
+
+  .cloud-reveal__skip {
+    right: 16px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  @keyframes cloud-guide-flight {
+    0% { opacity: 0; transform: translate3d(-12vw, 8vh, 0) rotate(-8deg) scale(0.68); }
+    12% { opacity: 1; }
+    36% { transform: translate3d(-2vw, -4vh, 0) rotate(10deg) scale(0.92); }
+    64% { transform: translate3d(9vw, -12vh, 0) rotate(-7deg) scale(0.86); }
+    86% { transform: translate3d(16vw, -18vh, 0) rotate(5deg) scale(0.8); }
+    95% { transform: translate3d(17.5vw, -19.5vh, 0) rotate(-4deg) scale(0.77); }
+    100% { opacity: 1; transform: translate3d(18vw, -20vh, 0) rotate(-4deg) scale(0.76); }
+  }
+}
+
+@media (max-width: 390px), (max-height: 700px) and (max-width: 840px) {
+  .scene-stage--cloud-gate .name-form label {
+    display: block;
+  }
+
+  .cloud-gate__prompt {
+    font-size: 1.55rem;
+  }
+
+  .krishna-reveal__poses {
+    width: min(52vw, 205px);
+  }
+}
+
+@media (max-height: 620px) {
+  .storybook {
+    min-height: 0;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 900px) {
+
+  .scene-stage--cloud-gate {
+    padding: 10px 16px;
+  }
+
+  .cloud-gate {
+    gap: 8px;
+  }
+
+  .cloud-gate__prompt {
+    font-size: 1.4rem;
+  }
+
+  .scene-stage--cloud-gate .name-form {
+    gap: 6px;
+  }
+
+  .scene-stage--cloud-gate .ornate-input input {
+    min-height: 44px;
+  }
+
+  .krishna-reveal__poses {
+    width: min(43vw, 170px);
+    margin-bottom: -10%;
+    transform: translateY(18%);
+  }
+}
+
+/* =========================================================
+   Interactive Vrindavan performances
+   ========================================================= */
+
+.scene-stage--garden {
+  isolation: isolate;
+}
+
+.garden-visual {
+  overflow: visible;
+}
+
+.krishna-stage--garden-seat {
+  z-index: 8;
+  transform: translateY(14%);
+}
+
+.garden-content {
+  z-index: 16;
+  gap: 14px;
+}
+
+.garden-performance {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+  animation: garden-performance-arrive 460ms var(--ease-out) both;
+}
+
+.living-butterfly--garden-original {
+  top: 29%;
+  left: 68%;
+  z-index: 11;
+  width: clamp(38px, 4vw, 52px);
+}
+
+.living-butterfly--garden-original.is-gathering {
+  animation: garden-original-flight 13s cubic-bezier(0.42, 0.04, 0.24, 1) both;
+}
+
+.garden-performance-controls {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(255, 244, 219, 0.82);
+  font-size: 0.72rem;
+}
+
+.garden-performance-controls > div {
+  display: flex;
+  gap: 12px;
+}
+
+.garden-performance-controls .text-action {
+  min-height: 44px;
+  padding: 6px 2px;
+}
+
+.garden-audio-status {
+  max-width: 52ch;
+  margin: -8px 0 0;
+  color: #fff0d0;
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.garden-object--feather.is-active > svg {
+  animation: garden-feather-rise 2.8s var(--ease-out) both;
+}
+
+.peacock-performance {
+  position: absolute;
+  left: -2%;
+  bottom: -5%;
+  width: min(64vw, 760px);
+  filter: drop-shadow(0 24px 28px rgba(3, 15, 24, 0.42));
+  transform-origin: 48% 100%;
+  animation: peacock-enter-dance 11s cubic-bezier(0.2, 0.65, 0.24, 1) both;
+}
+
+.peacock-performance svg {
+  display: block;
+  width: 100%;
+}
+
+.peacock-performance__tail {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: peacock-tail-breathe 3.2s 2.4s ease-in-out infinite alternate;
+}
+
+.peacock-performance__feather {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: peacock-feather-open 2.8s var(--feather-delay) var(--ease-out) both, peacock-feather-ripple 2.4s calc(3.4s + var(--feather-delay)) ease-in-out infinite alternate;
+}
+
+.peacock-performance__bird {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: peacock-body-dance 2.7s 3.6s ease-in-out 2 alternate;
+}
+
+.peacock-performance__crest {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: peacock-crest 900ms ease-in-out infinite alternate;
+}
+
+.peacock-performance__legs path:first-child {
+  animation: peacock-step-left 1.15s 1.2s ease-in-out 6 alternate;
+}
+
+.peacock-performance__legs path:last-child {
+  animation: peacock-step-right 1.15s 1.75s ease-in-out 6 alternate;
+}
+
+.floral-performance {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(80, 37, 65, 0.18) 100%);
+}
+
+.floral-performance__light {
+  position: absolute;
+  right: 18%;
+  bottom: 8%;
+  width: 46vw;
+  height: 48vh;
+  background: radial-gradient(ellipse, rgba(255, 226, 148, 0.36), transparent 70%);
+  filter: blur(14px);
+  animation: floral-light 3.4s ease-in-out infinite alternate;
+}
+
+.floral-bloom {
+  --petal: #efb3c6;
+  position: absolute;
+  display: block;
+  width: 56px;
+  height: 56px;
+  opacity: 0;
+  filter: drop-shadow(0 8px 12px rgba(50, 19, 38, 0.28));
+  transform: translateY(80px) scale(0.08);
+  animation: floral-bloom-arrive 2.4s var(--bloom-delay) var(--ease-out) forwards, floral-bloom-sway 3.8s calc(2.5s + var(--bloom-delay)) ease-in-out infinite alternate;
+}
+
+.floral-bloom--tone-1 { --petal: #fff8e8; }
+.floral-bloom--tone-2 { --petal: #d8b8f1; }
+.floral-bloom--tone-3 { --petal: #f3d36f; }
+
+.floral-bloom i {
+  position: absolute;
+  top: 4px;
+  left: 21px;
+  width: 15px;
+  height: 25px;
+  border-radius: 80% 80% 45% 45%;
+  background: linear-gradient(180deg, #fffaf1, var(--petal));
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  transform-origin: 50% 24px;
+}
+
+.floral-bloom i:nth-child(2) { transform: rotate(72deg); }
+.floral-bloom i:nth-child(3) { transform: rotate(144deg); }
+.floral-bloom i:nth-child(4) { transform: rotate(216deg); }
+.floral-bloom i:nth-child(5) { transform: rotate(288deg); }
+.floral-bloom b { position: absolute; top: 23px; left: 23px; width: 11px; height: 11px; border-radius: 50%; background: #f4d77c; box-shadow: 0 0 12px rgba(244, 215, 124, 0.72); }
+
+.floral-petal {
+  position: absolute;
+  top: -8%;
+  left: calc((var(--petal-index) * 8.3%) + 2%);
+  width: 9px;
+  height: 15px;
+  border-radius: 80% 20% 80% 20%;
+  background: #efb3c6;
+  opacity: 0;
+  animation: garden-petal-fall 7s calc(var(--petal-index) * 240ms) linear infinite;
+}
+
+.flute-performance {
+  position: absolute;
+  inset: 0;
+}
+
+.flute-performance__glow {
+  position: absolute;
+  top: 22%;
+  left: 28%;
+  width: 180px;
+  height: 120px;
+  background: radial-gradient(ellipse, rgba(255, 229, 150, 0.48), transparent 70%);
+  filter: blur(8px);
+  animation: flute-performance-glow 2.8s ease-in-out infinite alternate;
+}
+
+.flute-performance__ribbon {
+  position: absolute;
+  top: 30%;
+  left: 32%;
+  width: 220px;
+  height: 92px;
+  border-top: 2px solid rgba(244, 215, 124, 0.76);
+  border-radius: 50%;
+  opacity: 0;
+  animation: flute-ribbon-travel 4.8s ease-out infinite;
+}
+
+.flute-performance__ribbon--two { animation-delay: 1.6s; transform: rotate(12deg); }
+.flute-performance__ribbon--three { animation-delay: 3.2s; transform: rotate(-8deg); }
+
+.flute-performance__reflection {
+  position: absolute;
+  right: 10%;
+  bottom: 30%;
+  width: 42vw;
+  height: 44px;
+  background: linear-gradient(90deg, transparent, rgba(255, 239, 195, 0.52), transparent) center / 80% 2px no-repeat;
+  animation: reveal-water-shimmer 3.4s ease-in-out infinite alternate;
+}
+
+.living-butterfly--music-one { top: 20%; left: 48%; animation: flight-ambient 9s ease-in-out infinite; }
+.living-butterfly--music-two { top: 44%; left: 18%; width: 46px; animation: flight-gentle 8s -2s ease-in-out infinite; }
+
+.butterfly-gathering {
+  position: absolute;
+  inset: 0;
+}
+
+.butterfly-gathering__butterfly {
+  width: clamp(32px, 4.3vw, 62px);
+  opacity: 0;
+}
+
+.butterfly-gathering__butterfly:nth-child(6n + 1) { top: 12%; left: 6%; animation: gather-flight-one 10s ease-in-out infinite; }
+.butterfly-gathering__butterfly:nth-child(6n + 2) { top: 28%; left: 82%; animation: gather-flight-two 11.4s -2s ease-in-out infinite; }
+.butterfly-gathering__butterfly:nth-child(6n + 3) { top: 64%; left: 14%; animation: gather-flight-three 9.6s -4s ease-in-out infinite; }
+.butterfly-gathering__butterfly:nth-child(6n + 4) { top: 72%; left: 74%; animation: gather-flight-four 12.5s -6s ease-in-out infinite; }
+.butterfly-gathering__butterfly:nth-child(6n + 5) { top: 18%; left: 42%; animation: gather-flight-five 8.8s -1s ease-in-out infinite; }
+.butterfly-gathering__butterfly:nth-child(6n + 6) { top: 50%; left: 48%; animation: gather-flight-six 10.7s -5s ease-in-out infinite; }
+.butterfly-gathering__butterfly:nth-child(n + 7) { animation-delay: -3.5s; transform: scale(0.72); }
+.butterfly-gathering__butterfly:nth-child(n + 13) { animation-delay: -7s; transform: scale(1.18); filter: blur(0.2px) drop-shadow(0 10px 14px rgba(4, 11, 22, 0.3)); }
+
+@keyframes garden-performance-arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes garden-feather-rise { 0% { transform: translateY(0) rotate(-8deg); } 55% { transform: translateY(-34px) rotate(8deg) scale(1.1); filter: drop-shadow(0 12px 12px rgba(244,215,124,.55)); } 100% { transform: translateY(-6px) rotate(0); } }
+@keyframes peacock-enter-dance { 0% { opacity: 0; transform: translate3d(-46%, 8%, 0) scale(.58); } 18% { opacity: 1; transform: translate3d(-14%, 2%, 0) scale(.72); } 46% { transform: translate3d(10%, -3%, 0) scale(.9); } 78% { transform: translate3d(13%, -4%, 0) scale(.93); } 100% { opacity: 1; transform: translate3d(-7%, 1%, 0) scale(.68); } }
+@keyframes peacock-feather-open { from { opacity: .2; transform: rotate(0) scaleY(.25); } to { opacity: 1; transform: rotate(var(--feather-angle)) scaleY(1); } }
+@keyframes peacock-feather-ripple { from { transform: rotate(calc(var(--feather-angle) - 2deg)) scaleY(.98); } to { transform: rotate(calc(var(--feather-angle) + 2deg)) scaleY(1.02); } }
+@keyframes peacock-tail-breathe { from { transform: scale(.98); } to { transform: scale(1.025); } }
+@keyframes peacock-body-dance { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-10px) rotate(2deg); } }
+@keyframes peacock-crest { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes peacock-step-left { from { transform: rotate(0); } to { transform: rotate(8deg) translateY(-4px); } }
+@keyframes peacock-step-right { from { transform: rotate(0); } to { transform: rotate(-8deg) translateY(-4px); } }
+@keyframes floral-light { from { opacity: .42; transform: scale(.9); } to { opacity: .9; transform: scale(1.08); } }
+@keyframes floral-bloom-arrive { to { opacity: 1; transform: translateY(0) scale(var(--bloom-scale)); } }
+@keyframes floral-bloom-sway { from { transform: translateY(0) rotate(-3deg) scale(var(--bloom-scale)); } to { transform: translateY(-8px) rotate(3deg) scale(var(--bloom-scale)); } }
+@keyframes garden-petal-fall { 0% { opacity: 0; transform: translate3d(0,-10vh,0) rotate(0); } 14% { opacity: .8; } 100% { opacity: 0; transform: translate3d(14vw,108vh,0) rotate(520deg); } }
+@keyframes flute-performance-glow { from { opacity: .46; transform: scale(.9); } to { opacity: 1; transform: scale(1.12); } }
+@keyframes flute-ribbon-travel { 0% { opacity: 0; transform: translate3d(0,12px,0) scale(.7); } 20% { opacity: .8; } 100% { opacity: 0; transform: translate3d(38vw,-18vh,0) scale(1.3); } }
+@keyframes garden-original-flight { 0%,100% { transform: translate(0,0) scale(.78); } 22% { transform: translate(22vw,-14vh) rotate(12deg) scale(1); } 48% { transform: translate(-18vw,7vh) rotate(-10deg) scale(.9); } 76% { transform: translate(10vw,17vh) rotate(8deg) scale(1.08); } }
+@keyframes gather-flight-one { 0% { opacity: 0; transform: translate(-18vw,12vh) scale(.6); } 18%,82% { opacity: 1; } 48% { transform: translate(48vw,25vh) rotate(14deg) scale(1); } 100% { opacity: 0; transform: translate(78vw,4vh) rotate(-12deg) scale(.72); } }
+@keyframes gather-flight-two { 0% { opacity: 0; transform: translate(16vw,-8vh) scale(.7); } 20%,84% { opacity: 1; } 52% { transform: translate(-42vw,18vh) rotate(-12deg) scale(1.08); } 100% { opacity: 0; transform: translate(-78vw,35vh) rotate(10deg) scale(.66); } }
+@keyframes gather-flight-three { 0% { opacity: 0; transform: translate(-12vw,20vh) scale(.55); } 16%,85% { opacity: 1; } 45% { transform: translate(38vw,-30vh) rotate(11deg) scale(.92); } 100% { opacity: 0; transform: translate(72vw,-52vh) rotate(-8deg) scale(1.12); } }
+@keyframes gather-flight-four { 0% { opacity: 0; transform: translate(20vw,18vh) scale(.8); } 18%,82% { opacity: 1; } 50% { transform: translate(-26vw,-28vh) rotate(-14deg) scale(.68); } 100% { opacity: 0; transform: translate(-66vw,-8vh) rotate(9deg) scale(1.1); } }
+@keyframes gather-flight-five { 0% { opacity: 0; transform: translate(0,-25vh) scale(.5); } 18%,84% { opacity: 1; } 52% { transform: translate(18vw,24vh) rotate(15deg) scale(1.12); } 100% { opacity: 0; transform: translate(-28vw,54vh) rotate(-11deg) scale(.7); } }
+@keyframes gather-flight-six { 0% { opacity: 0; transform: translate(0,26vh) scale(.6); } 20%,85% { opacity: 1; } 48% { transform: translate(-28vw,-12vh) rotate(-13deg) scale(1); } 100% { opacity: 0; transform: translate(34vw,-38vh) rotate(12deg) scale(.78); } }
+
+@media (max-width: 840px) {
+  .krishna-stage--garden-seat { width: min(55vw, 220px); transform: translateY(18%); }
+  .garden-performance { z-index: 6; }
+  .peacock-performance { left: -22%; bottom: 18%; width: min(105vw, 520px); }
+  .floral-bloom { width: 42px; height: 42px; }
+  .floral-bloom i { left: 16px; width: 12px; height: 20px; transform-origin: 50% 19px; }
+  .floral-bloom b { top: 18px; left: 18px; width: 9px; height: 9px; }
+  .garden-performance-controls { min-height: 38px; }
+  .garden-audio-status { font-size: .64rem; }
+  .butterfly-gathering__butterfly:nth-child(n + 13) { display: none; }
+}
+
+@media (max-height: 620px) and (max-width: 900px) {
+  .garden-content { gap: 6px; }
+  .garden-content .speech { padding: 12px 16px; }
+  .garden-content .speech__title { font-size: 1.35rem; }
+  .garden-content .speech__body { font-size: .9rem; }
+  .garden-performance-controls { min-height: 32px; font-size: .64rem; }
+  .garden-performance-controls .text-action { min-height: 32px; }
+  .garden-audio-status { display: none; }
+  .peacock-performance { bottom: 4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peacock-performance,
+  .peacock-performance__tail,
+  .peacock-performance__feather,
+  .peacock-performance__bird,
+  .peacock-performance__crest,
+  .peacock-performance__legs path,
+  .floral-performance__light,
+  .floral-bloom,
+  .floral-petal,
+  .flute-performance__glow,
+  .flute-performance__ribbon,
+  .flute-performance__reflection,
+  .butterfly-gathering__butterfly,
+  .living-butterfly--garden-original.is-gathering {
+    animation: none !important;
+  }
+  .peacock-performance { opacity: 1; transform: translate3d(-7%,1%,0) scale(.68); }
+  .peacock-performance__feather { opacity: 1; transform: rotate(var(--feather-angle)); }
+  .floral-bloom { opacity: 1; transform: scale(var(--bloom-scale)); }
+  .butterfly-gathering__butterfly { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mystery-sky__mist,
+  .cloud-gate__cloud,
+  .scene-stage--cloud-gate.is-name-accepted .cloud-gate__portal-light,
+  .scene-1 .backdrop__motion-layer,
+  .reveal-world-motion__sunbeam,
+  .reveal-world-motion__leaf,
+  .reveal-world-motion__petal,
+  .reveal-world-motion__water {
+    animation: none !important;
+  }
+
+  .reveal-clouds__bank,
+  .reveal-clouds__glow,
+  .cloud-reveal__visual,
+  .cloud-reveal__dialogue {
+    transition-duration: 420ms !important;
+  }
+
+  .living-butterfly--cloud-guide {
+    animation-duration: 850ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  .reveal-phase-4 .krishna-turn-frame--back { animation-duration: 320ms !important; }
+  .reveal-phase-4 .krishna-turn-frame--three-quarter-back { animation-duration: 420ms !important; animation-delay: 160ms !important; }
+  .reveal-phase-4 .krishna-turn-frame--side { animation-duration: 420ms !important; animation-delay: 430ms !important; }
+  .reveal-phase-4 .krishna-turn-frame--three-quarter-front { animation-duration: 420ms !important; animation-delay: 700ms !important; }
+  .reveal-phase-4 .krishna-turn-frame--front { animation-duration: 380ms !important; animation-delay: 980ms !important; }
+  .reveal-phase-4 .living-butterfly--shoulder-turn { animation-duration: 1.36s !important; }
 }
 
 /* =========================================================
@@ -2431,5 +4068,475 @@ a:focus-visible {
   .star-rating button,
   .golden-word {
     animation: none !important;
+  }
+}
+
+/* Compact-height overrides must remain last in the cascade. */
+@media (max-height: 620px) and (max-width: 900px) {
+  .storybook {
+    min-height: 0;
+  }
+
+  .scene-stage--cloud-gate {
+    padding: 10px 16px;
+  }
+
+  .cloud-gate {
+    gap: 8px;
+  }
+
+  .cloud-gate__prompt {
+    font-size: 1.4rem;
+  }
+
+  .scene-stage--cloud-gate .name-form {
+    gap: 6px;
+  }
+
+  .scene-stage--cloud-gate .ornate-input input {
+    min-height: 44px;
+  }
+
+  .krishna-reveal__poses {
+    width: min(43vw, 170px);
+    margin-bottom: -10%;
+  }
+
+  .living-butterfly--shoulder-turn {
+    width: 32px;
+  }
+
+  .reveal-phase-2 .krishna-reveal__poses,
+  .reveal-phase-3 .krishna-reveal__poses,
+  .reveal-phase-4 .krishna-reveal__poses,
+  .reveal-phase-5 .krishna-reveal__poses {
+    transform: translateY(18%);
+  }
+}
+
+/* Final Vrindavan overrides stay last so the performance controller wins the
+   earlier garden prototype rules. */
+.butterfly-mark--yellow .butterfly-wings {
+  fill: #f3d86f;
+  stroke: #d9a936;
+}
+
+.has-garden-feather .garden-object--feather.is-active > svg {
+  animation: garden-feather-rise 2.8s var(--ease-out) both;
+}
+
+.scene-stage--garden.is-performance-paused .garden-performance,
+.scene-stage--garden.is-performance-paused .garden-performance * {
+  animation-play-state: paused !important;
+}
+
+.butterfly-gathering.is-settled .butterfly-gathering__butterfly {
+  animation: none;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.garden-performance-controls .text-action:disabled {
+  color: rgba(255, 244, 219, 0.4);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.garden-performance-controls {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.garden-performance-controls > div {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.garden-performance-controls .text-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 840px) {
+  .garden-performance-controls {
+    flex-wrap: wrap;
+  }
+
+  .garden-performance-controls > div {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .butterfly-gathering__butterfly:nth-child(n + 13) {
+    display: block;
+    width: clamp(24px, 7vw, 42px);
+  }
+}
+
+/* =========================================================
+   Full cinematic garden performances
+   ========================================================= */
+
+.seated-garden-krishna {
+  position: relative;
+  z-index: 8;
+  width: clamp(280px, 29vw, 370px);
+  aspect-ratio: 434.4 / 724;
+  margin-bottom: -10%;
+  transform: translateY(10%);
+  filter: drop-shadow(0 18px 24px rgba(3, 10, 20, 0.42));
+}
+
+.seated-garden-krishna::after {
+  position: absolute;
+  right: 8%;
+  bottom: 1%;
+  left: 8%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgba(3, 11, 22, 0.42);
+  filter: blur(12px);
+  content: '';
+}
+
+.seated-garden-krishna > span {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image: url('/assets/creation/krishna-seated-turn-v1.png');
+  background-repeat: no-repeat;
+  background-size: 500% 100%;
+  animation: seated-krishna-breathe 4.8s ease-in-out infinite alternate;
+}
+
+.living-butterfly__vein {
+  fill: none;
+  stroke: rgba(255, 250, 230, 0.68);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.garden-performance--feather,
+.garden-performance--lotus {
+  z-index: 40;
+  background: #071426;
+  opacity: 1;
+  transition: opacity 1.25s ease, visibility 1.25s step-end;
+}
+
+.garden-performance--feather.is-settled,
+.garden-performance--lotus.is-settled {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.garden-cinematic-controls {
+  position: fixed;
+  z-index: 52;
+  right: clamp(16px, 3vw, 42px);
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: clamp(16px, 3vw, 42px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #fff4db;
+  font: 600 0.74rem/1.3 Poppins, Arial, sans-serif;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 12px rgba(3, 11, 22, 0.9);
+}
+
+.garden-cinematic-controls .text-action {
+  color: #fff4db;
+  background: rgba(7, 20, 38, 0.62);
+  border: 1px solid rgba(244, 215, 124, 0.56);
+  border-radius: 14px;
+  padding: 10px 14px;
+  backdrop-filter: blur(8px);
+}
+
+.peacock-cinematic,
+.lotus-cinematic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #102c24;
+}
+
+.peacock-cinematic__garden,
+.lotus-cinematic__garden {
+  position: absolute;
+  inset: -4%;
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.08);
+  animation: standalone-garden-camera 28s cubic-bezier(0.28, 0.04, 0.25, 1) both;
+}
+
+.peacock-cinematic__garden {
+  background-image: linear-gradient(180deg, rgba(255, 236, 181, 0.04), rgba(7, 32, 25, 0.08)), url('/assets/backgrounds/peacock-cinematic-garden-v1.png');
+}
+
+.peacock-cinematic__camera {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  transform-origin: 50% 62%;
+  animation: peacock-camera-direction 28s cubic-bezier(0.32, 0.02, 0.24, 1) both;
+}
+
+.peacock-cinematic__frame {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: min(48vw, 620px);
+  height: min(76vh, 700px);
+  background-image: url('/assets/creation/peacock-performance-v2.png');
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  opacity: 0;
+  filter: drop-shadow(0 24px 28px rgba(28, 28, 14, 0.38));
+  transform: translate3d(-50%, 4%, 0) scale(0.74);
+  transform-origin: 50% 88%;
+  will-change: opacity, transform, filter;
+}
+
+.peacock-cinematic__frame--1 { background-position: 0% 50%; animation: peacock-entrance-frame 7s 1.4s ease-in-out both; }
+.peacock-cinematic__frame--2 { background-size: 719.2% 100%; background-position: 18.72% 50%; animation: peacock-closeup-frame 5.2s 8.35s ease-in-out both; }
+.peacock-cinematic__frame--3 { background-size: 748.9% 100%; background-position: 34.01% 50%; animation: peacock-opening-frame 4.2s 12.9s ease-in-out both; }
+.peacock-cinematic__frame--4 { background-size: 595.1% 100%; background-position: 50.91% 50%; animation: peacock-opening-frame 4.2s 15.8s ease-in-out both; }
+.peacock-cinematic__frame--5 { background-size: 493.6% 100%; background-position: 73.90% 50%; animation: peacock-dance-frame 9s 18.4s ease-in-out both; }
+.peacock-cinematic__frame--6 { background-size: 491.4% 100%; background-position: 100% 50%; animation: peacock-final-frame 6s 22s ease-in-out both; }
+
+.peacock-cinematic__foreground {
+  position: absolute;
+  z-index: 7;
+  right: -4%;
+  bottom: -8%;
+  left: -4%;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(18, 61, 44, 0.34));
+  filter: blur(2px);
+  transform: translateY(22%);
+  animation: foreground-drift 28s ease-in-out both;
+}
+
+.peacock-cinematic__transition-feather {
+  position: absolute;
+  z-index: 12;
+  top: 45%;
+  left: 50%;
+  width: 72px;
+  color: #f4d77c;
+  animation: feather-camera-journey 3.3s ease-in-out both;
+}
+
+.peacock-cinematic__transition-feather svg { width: 100%; }
+
+.peacock-cinematic__petal,
+.lotus-cinematic__petal {
+  position: absolute;
+  z-index: 9;
+  top: -8%;
+  left: calc((var(--petal-index) * 5.7%) - 2%);
+  width: 10px;
+  height: 17px;
+  border-radius: 82% 18% 76% 24%;
+  background: linear-gradient(150deg, #fff8ef, #efb3c6);
+  opacity: 0;
+  box-shadow: 0 4px 10px rgba(77, 31, 49, 0.2);
+  animation: cinematic-petal-fall 9s calc(8s + var(--petal-index) * 0.43s) linear infinite;
+}
+
+.lotus-cinematic__garden {
+  background-image: linear-gradient(180deg, rgba(255, 239, 196, 0.04), rgba(30, 68, 50, 0.08)), url('/assets/backgrounds/lotus-paradise-v1.png');
+  animation-duration: 30s;
+}
+
+.lotus-cinematic__water {
+  position: absolute;
+  z-index: 2;
+  right: -5%;
+  bottom: 0;
+  left: -5%;
+  height: 54%;
+  background: repeating-radial-gradient(ellipse at 50% 45%, transparent 0 38px, rgba(255, 244, 215, 0.12) 39px 41px, transparent 42px 74px);
+  opacity: 0.44;
+  transform: scaleY(0.28);
+  animation: lotus-water-ripple 5.8s ease-in-out infinite;
+}
+
+.lotus-cinematic__hero {
+  position: absolute;
+  z-index: 8;
+  top: 9%;
+  left: 50%;
+  width: min(46vw, 540px);
+  height: min(75vh, 700px);
+  transform: translateX(-50%);
+}
+
+.lotus-cinematic__hero-frame,
+.lotus-cinematic__field-flower,
+.lotus-cinematic__arrangement-flower {
+  background-image: url('/assets/creation/lotus-bloom-v2.png');
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 54% 60% at 50% 52%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 54% 60% at 50% 52%, #000 70%, transparent 100%);
+}
+
+.lotus-cinematic__hero-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 22px 26px rgba(66, 39, 28, 0.3));
+  transform: translateY(6%) scale(0.72);
+}
+
+.lotus-cinematic__hero-frame--1 { background-size: 868.8% 100%; background-position: 0% 50%; animation: lotus-hero-first 6.4s 1.8s ease-in-out both; }
+.lotus-cinematic__hero-frame--2 { background-size: 724% 100%; background-position: 12.55% 50%; animation: lotus-hero-step 3s 6.8s ease-in-out both; }
+.lotus-cinematic__hero-frame--3 { background-size: 587% 100%; background-position: 29.41% 50%; animation: lotus-hero-step 3s 8.5s ease-in-out both; }
+.lotus-cinematic__hero-frame--4 { background-size: 564.2% 100%; background-position: 49.81% 50%; animation: lotus-hero-step 3s 10.2s ease-in-out both; }
+.lotus-cinematic__hero-frame--5 { background-size: 477.4% 100%; background-position: 73.14% 50%; animation: lotus-hero-step 3s 11.9s ease-in-out both; }
+.lotus-cinematic__hero-frame--6 { background-size: 450.6% 100%; background-position: 100% 50%; animation: lotus-hero-final 16s 13.6s ease-in-out both; }
+
+.lotus-cinematic__field,
+.lotus-cinematic__arrangement {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+}
+
+.lotus-cinematic__field-flower {
+  position: absolute;
+  width: 210px;
+  height: 260px;
+  background-size: 450.6% 100%;
+  background-position: 100% 50%;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  filter: drop-shadow(0 12px 12px rgba(38, 65, 42, 0.25));
+  transform: translate(-50%, -50%) scale(var(--flower-scale));
+  transform-origin: 50% 90%;
+  animation: field-lotus-awaken 3.4s var(--flower-delay) var(--ease-out) forwards;
+}
+
+.lotus-cinematic__arrangement {
+  z-index: 10;
+  top: 18%;
+  bottom: -18%;
+  opacity: 0;
+  animation: floral-arrangement-reveal 9s 19s ease-in-out both;
+}
+
+.lotus-cinematic__arrangement-flower {
+  position: absolute;
+  bottom: var(--arrangement-bottom);
+  left: var(--arrangement-x);
+  width: 280px;
+  height: 360px;
+  background-size: 450.6% 100%;
+  background-position: 100% 50%;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 18px 18px rgba(62, 33, 43, 0.32));
+  transform: translateX(-50%) scale(var(--arrangement-scale));
+  transform-origin: 50% 90%;
+  animation: arrangement-flower-settle 4s calc(19s + var(--arrangement-index) * 0.22s) var(--ease-out) both;
+}
+
+.living-butterfly--lotus-guest-one { z-index: 13; top: 24%; left: 18%; animation: flight-gentle 9s 15s ease-in-out infinite; }
+.living-butterfly--lotus-guest-two { z-index: 13; top: 32%; right: 16%; animation: flight-ambient 11s 17s ease-in-out infinite; }
+
+.garden-performance--butterfly {
+  z-index: 10;
+}
+
+.has-garden-butterfly .living-butterfly--garden-original {
+  z-index: 15;
+  animation: original-butterfly-cinematic 24s cubic-bezier(0.32, 0.02, 0.24, 1) both;
+}
+
+.butterfly-gathering__butterfly:nth-child(n + 19) { filter: blur(0.3px) drop-shadow(0 8px 10px rgba(4, 11, 22, 0.22)); }
+.butterfly-gathering__butterfly:nth-child(n + 31) { width: clamp(22px, 3vw, 42px); filter: blur(0.6px); }
+.butterfly-gathering__butterfly:nth-child(12n + 7) { animation-duration: 13.2s; animation-delay: -1.3s; }
+.butterfly-gathering__butterfly:nth-child(12n + 8) { animation-duration: 9.2s; animation-delay: -4.8s; }
+.butterfly-gathering__butterfly:nth-child(12n + 9) { animation-duration: 15s; animation-delay: -7.2s; }
+.butterfly-gathering__butterfly:nth-child(12n + 10) { animation-duration: 11.8s; animation-delay: -2.4s; }
+.butterfly-gathering__butterfly:nth-child(12n + 11) { animation-duration: 14.1s; animation-delay: -9s; }
+.butterfly-gathering__butterfly:nth-child(12n + 12) { animation-duration: 10.4s; animation-delay: -6s; }
+
+@keyframes seated-krishna-breathe { from { transform: translateY(0) scale(1); } to { transform: translateY(-4px) scale(1.008); } }
+@keyframes standalone-garden-camera { 0% { opacity: 0; transform: translate3d(3%, 1%, 0) scale(1.16); filter: blur(7px); } 9% { opacity: 1; filter: blur(0); } 58% { transform: translate3d(-1.5%, -1%, 0) scale(1.08); } 88% { opacity: 1; transform: translate3d(1%, 0, 0) scale(1.12); } 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes peacock-camera-direction { 0%, 18% { transform: translateX(8%) scale(.88); } 30%, 42% { transform: translateY(4%) scale(1.2); } 55%, 82% { transform: scale(.94); } 100% { transform: translateY(-1%) scale(1.02); } }
+@keyframes peacock-entrance-frame { 0% { opacity: 0; transform: translate3d(-110%, 10%, 0) scale(.58); } 18% { opacity: 1; } 70% { opacity: 1; transform: translate3d(-50%, 4%, 0) scale(.76); } 100% { opacity: 0; transform: translate3d(-46%, 3%, 0) scale(.8); } }
+@keyframes peacock-closeup-frame { 0% { opacity: 0; transform: translate3d(-50%, 4%, 0) scale(.78); } 20%,70% { opacity: 1; transform: translate3d(-50%, 6%, 0) scale(1.14); } 100% { opacity: 0; transform: translate3d(-50%, 4%, 0) scale(.86); } }
+@keyframes peacock-opening-frame { 0% { opacity: 0; transform: translate3d(-50%, 4%, 0) scale(.78); } 26%,70% { opacity: 1; transform: translate3d(-50%, 2%, 0) scale(.88); } 100% { opacity: 0; transform: translate3d(-50%, 1%, 0) scale(.9); } }
+@keyframes peacock-dance-frame { 0% { opacity: 0; transform: translate3d(-50%, 2%, 0) scale(.86); } 18%,82% { opacity: 1; } 34% { transform: translate3d(-54%, 0, 0) scale(.9) rotate(-1.2deg); } 56% { transform: translate3d(-46%, 1%, 0) scale(.92) rotate(1.2deg); } 100% { opacity: 0; transform: translate3d(-50%, 0, 0) scale(.94); } }
+@keyframes peacock-final-frame { 0% { opacity: 0; transform: translate3d(-50%, 1%, 0) scale(.88); } 22%,78% { opacity: 1; transform: translate3d(-50%, -1%, 0) scale(.96); } 100% { opacity: 0; transform: translate3d(-38%, 5%, 0) scale(.78); } }
+@keyframes feather-camera-journey { 0% { opacity: 1; transform: translate3d(-50%, 0, 0) rotate(-12deg) scale(.72); } 56% { opacity: 1; transform: translate3d(22vw, -18vh, 0) rotate(12deg) scale(1); } 100% { opacity: 0; transform: translate3d(-38vw, -36vh, 0) rotate(-18deg) scale(.68); } }
+@keyframes foreground-drift { 0% { transform: translate3d(3%, 22%, 0) scale(1.08); } 55% { transform: translate3d(-2%, 8%, 0) scale(1.02); } 100% { transform: translate3d(1%, 18%, 0) scale(1.06); } }
+@keyframes cinematic-petal-fall { 0% { opacity: 0; transform: translate3d(0, -8vh, 0) rotate(0); } 14%,72% { opacity: .78; } 100% { opacity: 0; transform: translate3d(14vw, 112vh, 0) rotate(520deg); } }
+@keyframes lotus-water-ripple { from { opacity: .18; transform: scaleY(.24) translateX(-2%); } to { opacity: .48; transform: scaleY(.32) translateX(2%); } }
+@keyframes lotus-hero-first { 0% { opacity: 0; transform: translateY(18%) scale(.48); } 24%,78% { opacity: 1; transform: translateY(6%) scale(.72); } 100% { opacity: 0; transform: translateY(5%) scale(.74); } }
+@keyframes lotus-hero-step { 0% { opacity: 0; transform: translateY(6%) scale(.72); } 24%,70% { opacity: 1; transform: translateY(3%) scale(.78); } 100% { opacity: 0; transform: translateY(2%) scale(.8); } }
+@keyframes lotus-hero-final { 0% { opacity: 0; transform: translateY(3%) scale(.8); } 16%,76% { opacity: 1; transform: translateY(-1%) scale(.92); } 100% { opacity: 0; transform: translateY(5%) scale(.76); } }
+@keyframes field-lotus-awaken { 0% { opacity: 0; transform: translate(-50%, 18%) scale(calc(var(--flower-scale) * .35)); } 100% { opacity: .92; transform: translate(-50%, -50%) scale(var(--flower-scale)); } }
+@keyframes floral-arrangement-reveal { 0% { opacity: 0; transform: translateY(22%) scale(.72); filter: blur(8px); } 28%,78% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } 100% { opacity: 0; transform: translateY(8%) scale(.9); } }
+@keyframes arrangement-flower-settle { 0% { opacity: 0; transform: translate3d(-50%, 34vh, 0) scale(.2); } 100% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(var(--arrangement-scale)); } }
+@keyframes original-butterfly-cinematic { 0% { transform: translate(0,0) scale(.78); } 8% { transform: translate(-10vw,-6vh) scale(1.9); } 18% { transform: translate(4vw,-10vh) scale(2.5); } 34% { transform: translate(24vw,4vh) scale(1); } 62% { transform: translate(-18vw,18vh) scale(.84); } 82% { transform: translate(8vw,-4vh) scale(1.08); } 100% { transform: translate(0,0) scale(.78); } }
+
+@media (max-width: 840px) {
+  .seated-garden-krishna { width: min(58vw, 235px); margin-bottom: 0; transform: translateY(16%); }
+  .garden-performance--feather,
+  .garden-performance--lotus { z-index: 70; }
+  .garden-cinematic-controls { z-index: 72; font-size: .66rem; }
+  .peacock-cinematic__frame { top: 15%; width: 88vw; height: 66vh; }
+  .peacock-cinematic__camera { animation-name: peacock-camera-direction-mobile; }
+  .lotus-cinematic__hero { top: 12%; width: 88vw; height: 62vh; }
+  .lotus-cinematic__field-flower { width: 140px; height: 190px; }
+  .lotus-cinematic__arrangement { top: 28%; }
+  .lotus-cinematic__arrangement-flower { width: 180px; height: 250px; }
+  .butterfly-gathering__butterfly:nth-child(n + 31) { display: none; }
+}
+
+@keyframes peacock-camera-direction-mobile { 0%,18% { transform: translateX(10%) scale(.82); } 30%,42% { transform: translateY(3%) scale(1.08); } 55%,82% { transform: scale(.86); } 100% { transform: scale(.92); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .seated-garden-krishna > span,
+  .peacock-cinematic__garden,
+  .peacock-cinematic__camera,
+  .peacock-cinematic__foreground,
+  .peacock-cinematic__petal,
+  .lotus-cinematic__garden,
+  .lotus-cinematic__water,
+  .lotus-cinematic__petal,
+  .living-butterfly--lotus-guest-one,
+  .living-butterfly--lotus-guest-two {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .peacock-cinematic__frame,
+  .lotus-cinematic__hero-frame,
+  .lotus-cinematic__field-flower,
+  .lotus-cinematic__arrangement,
+  .lotus-cinematic__arrangement-flower {
+    animation: none !important;
+  }
+
+  .peacock-cinematic__frame--5 {
+    opacity: 1;
+    filter: none;
+    transform: translate3d(-50%, 0, 0) scale(.9);
+  }
+
+  .lotus-cinematic__hero-frame--6 {
+    opacity: 1;
+    filter: none;
+    transform: translateY(0) scale(.88);
   }
 }

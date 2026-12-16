@@ -1,0 +1,14 @@
+Bansuri recording
+==================
+
+File: bansuri-public-domain.mp3
+Title: Sample2.ogg (MP3 transcode)
+Description: Sound sample of a small bansuri in E
+Creator: Prithoo / Prithwin
+Source: https://commons.wikimedia.org/wiki/File:Sample2.ogg
+Original file: https://upload.wikimedia.org/wikipedia/commons/1/1f/Sample2.ogg
+License: Public domain (PD-self)
+
+The copyright holder released the recording into the public domain and grants
+anyone the right to use it for any purpose without conditions. This project
+uses Wikimedia Commons' MP3 transcode without musical edits.
