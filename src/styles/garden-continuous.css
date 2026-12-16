@@ -127,9 +127,55 @@
   z-index: 12;
 }
 
+.scene-stage--garden .garden-character-dialogue {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.scene-stage--garden .garden-character-dialogue .speech {
+  position: absolute;
+  top: clamp(12px, 5vh, 46px);
+  right: 4%;
+  left: 4%;
+  z-index: 32;
+  width: min(92%, 390px);
+  margin-inline: auto;
+  padding: 18px 22px;
+  flex: 0 0 auto;
+}
+
+.scene-stage--garden .garden-character-dialogue .speech::before,
+.scene-stage--garden .garden-character-dialogue .speech::after {
+  top: auto;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.scene-stage--garden .garden-character-dialogue .speech::after {
+  bottom: -11px;
+}
+
+.scene-stage--garden .garden-character-dialogue .speech__title {
+  font-size: clamp(1.32rem, 2.2vw, 1.85rem);
+}
+
+.scene-stage--garden .garden-character-dialogue .speech__body {
+  font-size: clamp(.88rem, 1.25vw, 1.08rem);
+}
+
 .scene-stage--garden.has-garden-feather .seated-garden-krishna,
 .scene-stage--garden.has-garden-lotus .seated-garden-krishna,
-.scene-stage--garden.has-garden-flute .seated-garden-krishna {
+.scene-stage--garden.has-garden-flute .seated-garden-krishna,
+.scene-stage--garden.has-garden-butterfly .seated-garden-krishna {
   width: clamp(220px, 23vw, 300px);
   transform: translate3d(-20%, 13%, 0);
   transform-origin: 50% 100%;
@@ -165,12 +211,6 @@
   }
 }
 
-.scene-stage--garden.is-performance-running .garden-content .speech {
-  opacity: .22;
-  filter: saturate(.72);
-  transform: translateY(-5px) scale(.96);
-}
-
 .scene-stage--garden.is-performance-running .garden-objects,
 .scene-stage--garden.is-performance-running .garden-content > .action-row {
   opacity: .18;
@@ -179,6 +219,27 @@
 }
 
 @media (max-width: 840px) {
+  .scene-stage--garden .garden-character-dialogue {
+    gap: 5px;
+  }
+
+  .scene-stage--garden .garden-character-dialogue .speech {
+    top: 6px;
+    right: 0;
+    left: 0;
+    width: min(100%, 360px);
+    padding: 11px 15px 12px;
+  }
+
+  .scene-stage--garden .garden-character-dialogue .speech__title {
+    font-size: 1.25rem;
+  }
+
+  .scene-stage--garden .garden-character-dialogue .speech__body {
+    font-size: .82rem;
+    line-height: 1.35;
+  }
+
   .scene-stage--garden .garden-performance--feather,
   .scene-stage--garden .garden-performance--lotus {
     z-index: 9;
@@ -243,7 +304,8 @@
 
   .scene-stage--garden.has-garden-feather .seated-garden-krishna,
   .scene-stage--garden.has-garden-lotus .seated-garden-krishna,
-  .scene-stage--garden.has-garden-flute .seated-garden-krishna {
+  .scene-stage--garden.has-garden-flute .seated-garden-krishna,
+  .scene-stage--garden.has-garden-butterfly .seated-garden-krishna {
     width: min(43vw, 178px);
     transform: translate3d(-38%, 15%, 0);
   }

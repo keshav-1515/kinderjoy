@@ -231,7 +231,7 @@ export function ButterflyScene({ choice, onChoose, onNext }) {
 
         {choice === 'yes' && (
           <>
-            <SpeechBubble bubbleKey="butterfly-yes" lines={['A little handmade surprise.', 'Hope you liked it!']} emphasisLineIndex={0} onComplete={handleComplete} />
+            <SpeechBubble bubbleKey="butterfly-yes" lines={['A little handmade surprise.']} emphasisLineIndex={0} onComplete={handleComplete} />
             <div className="action-row"><PrimaryButton onClick={onNext} highlight={doneSpeaking}>Continue</PrimaryButton></div>
           </>
         )}
@@ -367,7 +367,7 @@ export function GoodbyeScene({ onRestart }) {
         <AnimatedButterfly mode="farewell" />
       </div>
       <div className="scene-stage__content dialogue-stack finale-stack">
-        <SpeechBubble bubbleKey="goodbye" lines={['Hope this little surprise made you smile.', 'Have a beautiful day!']} emphasisLineIndex={1} onComplete={handleComplete} />
+        <SpeechBubble bubbleKey="goodbye" lines={['Hope you liked it!']} emphasisLineIndex={0} onComplete={handleComplete} />
         <p className={`handwritten-signature ${doneSpeaking ? 'is-visible' : ''}`}>— Keshav</p>
         <div className="action-row"><PrimaryButton onClick={onRestart} variant="ivory">Experience It Again</PrimaryButton></div>
       </div>

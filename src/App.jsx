@@ -10,12 +10,10 @@ import {
   GoodbyeScene,
   KinderJoyScene,
   NameVerificationScene,
-  OneWordScene,
-  RatingScene,
   WelcomeScene,
 } from './scenes/StoryScenes.jsx'
 
-const TOTAL_SCENES = 8
+const TOTAL_SCENES = 6
 const FINAL_SCENE = TOTAL_SCENES - 1
 
 export default function App() {
@@ -24,10 +22,6 @@ export default function App() {
   const [nameError, setNameError] = useState('')
   const [nameAccepted, setNameAccepted] = useState(false)
   const [butterflyChoice, setButterflyChoice] = useState(null)
-  const [rating, setRating] = useState(0)
-  const [wordDraft, setWordDraft] = useState('')
-  const [submittedWord, setSubmittedWord] = useState('')
-  const [wordError, setWordError] = useState('')
   const [isLeaving, setIsLeaving] = useState(false)
   const [audioEnabled, setAudioEnabled] = useState(false)
   const [audioMuted, setAudioMuted] = useState(false)
@@ -160,33 +154,12 @@ export default function App() {
     vrindavanAudio.playSparkle()
   }, [])
 
-  const handleWordSubmit = useCallback((event) => {
-    event.preventDefault()
-    const normalized = wordDraft.trim()
-    if (!normalized) {
-      setWordError('Please enter one word, or choose Skip.')
-      return
-    }
-    if (/\s/u.test(normalized)) {
-      setWordError('Please use just one word without spaces.')
-      return
-    }
-    setSubmittedWord(normalized)
-    setWordError('')
-    setSparkleBurst((value) => value + 1)
-    vrindavanAudio.playSparkle()
-  }, [wordDraft])
-
   const resetExperience = useCallback(() => {
     clearTimers()
     setEnteredName('')
     setNameError('')
     setNameAccepted(false)
     setButterflyChoice(null)
-    setRating(0)
-    setWordDraft('')
-    setSubmittedWord('')
-    setWordError('')
     setConfettiBurst(0)
     setSparkleBurst(0)
     setFadeFireflies(false)
@@ -244,22 +217,7 @@ export default function App() {
         )}
         {scene === 3 && <KinderJoyScene onNext={() => transitionToScene(4)} />}
         {scene === 4 && <ButterflyScene choice={butterflyChoice} onChoose={handleButterflyChoice} onNext={() => transitionToScene(5)} />}
-        {scene === 5 && <RatingScene rating={rating} onRate={setRating} onNext={() => transitionToScene(6)} onSkip={() => transitionToScene(6)} />}
-        {scene === 6 && (
-          <OneWordScene
-            draft={wordDraft}
-            submittedWord={submittedWord}
-            error={wordError}
-            onDraftChange={(value) => {
-              setWordDraft(value)
-              if (wordError) setWordError('')
-            }}
-            onSubmit={handleWordSubmit}
-            onNext={() => transitionToScene(7)}
-            onSkip={() => transitionToScene(7)}
-          />
-        )}
-        {scene === 7 && <GoodbyeScene onRestart={resetExperience} />}
+        {scene === 5 && <GoodbyeScene onRestart={resetExperience} />}
       </main>
 
       {scene > 1 && scene < FINAL_SCENE && (

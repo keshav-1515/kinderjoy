@@ -94,7 +94,7 @@ components:
 
 The interface is a premium animated classical Indian storybook: deep moonlit scenery, antique-gold filigree, warm paper dialogue, and one consistent flat-cartoon Krishna who carries the entire journey. The visual tone is magical and celebratory but calm, respectful, friendly, and explicitly non-romantic.
 
-The first viewport is deliberately anonymous: a full-screen silver-white cloud curtain with warm atmospheric light and no thematic clues. After a short cloud-only beat, the clouds form a neutral name portal containing only the required prompt, field, and Continue action. Correct verification unlocks one continuous butterfly-led transition into the signature Krishna-and-connected-speech-bubble composition. That reveal anchors a centralized eight-scene journey—cloud gate, Krishna welcome, interactive garden, Keshav's birthday, butterfly branch, optional rating, optional Unicode one-word response, and Keshav's goodbye/replay.
+The first viewport is deliberately anonymous: a full-screen silver-white cloud curtain with warm atmospheric light and no thematic clues. After a short cloud-only beat, the clouds form a neutral name portal containing only the required prompt, field, and Continue action. Correct verification unlocks one continuous butterfly-led transition into the signature Krishna-and-connected-speech-bubble composition. That reveal anchors a centralized six-scene journey—cloud gate, Krishna welcome, interactive garden, Keshav's birthday, butterfly branch, and Keshav's brief goodbye/replay.
 
 **Key Characteristics:**
 
@@ -228,7 +228,7 @@ React state controls discrete scene transitions, opening phases, visitor choices
 
 ### Do:
 
-- **Do** preserve the exact eight-scene sequence, clue-free cloud opening, Dharani-only gate, butterfly branch, optional responses, and Keshav goodbye/replay.
+- **Do** preserve the six-scene sequence, clue-free cloud opening, Dharani-only gate, butterfly branch, and Keshav goodbye/replay.
 - **Do** preserve local fonts, active-scene asset loading, compositor-friendly transforms, sprite frames, and canvas-based particles.
 - **Do** keep every actionable target at least 44px, maintain visible keyboard focus, and test 360–1440px without horizontal scroll.
 - **Do** keep all responses in memory only, with no storage, analytics, tracking, network submission, or remote recording.

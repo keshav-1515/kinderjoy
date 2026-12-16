@@ -165,12 +165,14 @@ export default function InteractiveGarden({ onNext, onSparkle, audioEnabled, aud
   return (
     <div className={`scene-stage scene-stage--garden ${active ? `has-garden-${active}` : ''} ${running ? 'is-performance-running' : ''} ${paused ? 'is-performance-paused' : ''} ${settled ? 'is-performance-settled' : ''}`}>
       <div className="scene-stage__visual garden-visual">
-        <SeatedGardenKrishna active={active} />
+        <div className="garden-character-dialogue">
+          <SpeechBubble bubbleKey={`garden-${active || 'idle'}-${runKey}`} title="The garden is listening" lines={[current?.line || 'Touch anything that catches your eye. You can continue whenever you like.']} />
+          <SeatedGardenKrishna active={active} />
+        </div>
         <AnimatedButterfly mode="garden-original" tone="yellow" className={active === 'butterfly' ? 'is-gathering' : ''} />
         {active && <GardenPerformance active={active} settled={settled} runKey={runKey} />}
       </div>
       <div className="scene-stage__content garden-content">
-        <SpeechBubble bubbleKey={`garden-${active || 'idle'}-${runKey}`} title="The garden is listening" lines={[current?.line || 'Touch anything that catches your eye. You can continue whenever you like.']} />
         <div className="garden-objects" role="group" aria-label="Interactive Vrindavan objects">
           <button type="button" aria-label="Peacock feather" className={`garden-object garden-object--feather ${active === 'feather' ? 'is-active' : ''}`} onClick={() => activate('feather')} aria-pressed={active === 'feather'}><PeacockFeather /><span>Feather</span></button>
           <button type="button" aria-label="Lotus flower" className={`garden-object garden-object--lotus ${active === 'lotus' ? 'is-active' : ''}`} onClick={() => activate('lotus')} aria-pressed={active === 'lotus'}><LotusIcon /><span>Lotus</span></button>

@@ -30,7 +30,7 @@ The experience works like a miniature animated Indian storybook: one consistent 
 
 ## Capabilities and Constraints
 
-- Eight-stage journey: clue-free cloud name gate, butterfly-led Krishna welcome, interactive garden, Kinder Joy presentation, butterfly choice, optional five-star rating, optional one-word description, and goodbye.
+- Six-stage journey: clue-free cloud name gate, butterfly-led Krishna welcome, interactive garden, Kinder Joy presentation, butterfly choice, and a brief goodbye.
 - Name validation is case-insensitive, trims surrounding whitespace, allows unlimited retries, and is explicitly not security or authentication.
 - Preserve all supplied messages, the two butterfly branches, Keshav’s name, and the optional response flows.
 - Provide a discreet post-verification animation skip, story navigation, full replay/reset, optional music control, and reduced-motion support.
